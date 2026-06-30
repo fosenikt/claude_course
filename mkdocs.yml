@@ -1,0 +1,75 @@
+site_name: Claude Code for Fosen-kommunene
+site_description: Kom i gang med Claude Code – fra første analyse til ferdig løsning
+site_author: Fosen IKT
+docs_dir: nettside
+site_dir: site
+use_directory_urls: true
+
+theme:
+  name: material
+  language: nb
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Bytt til mørk modus
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Bytt til lys modus
+  font:
+    text: Inter
+    code: Roboto Mono
+  icon:
+    repo: fontawesome/brands/github
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+
+extra:
+  generator: false
+
+extra_css:
+  - stylesheets/extra.css
+
+nav:
+  - Start her: index.md
+  - Hva kan dette løse?: hva-kan-loses.md
+  - Installer: kom-i-gang/installasjon.md
+  - Hent startmalen: kom-i-gang/startmal.md
+  - GDPR: trygg-bruk/gdpr.md
+  - Slik tenker du: tenke/kategorier.md
+  - Eksempler:
+      - Driveplikt: eksempler/driveplikt.md
+      - Havneanløp: eksempler/havneanlop.md

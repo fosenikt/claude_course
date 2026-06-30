@@ -1,0 +1,16 @@
+# Bygd nettside (genereres av mkdocs)
+site/
+
+# Genererte resultater (lages ved å kjøre eksemplene)
+resultat/
+
+# Python
+__pycache__/
+*.pyc
+
+# Lokale / hemmelige filer
+.env
+*.local
+
+# Intern arbeidsliste (ikke offentlig)
+NESTE-STEG.md
