@@ -1,6 +1,8 @@
 site_name: Claude Code for Fosen-kommunene
 site_description: Kom i gang med Claude Code – fra første analyse til ferdig løsning
 site_author: Fosen IKT
+repo_url: https://github.com/fosenikt/claude_course
+repo_name: fosenikt/claude_course
 docs_dir: nettside
 site_dir: site
 use_directory_urls: true

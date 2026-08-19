@@ -5,7 +5,7 @@ retningslinjene våre, så arbeidet følger en felles standard og er trygt på d
 
 ## Kom i gang
 1. Åpne mappa der prosjektet skal ligge i VSCode.
-2. Be Claude: «Last ned startmalen fra <github-url> og pakk den ut her.»
+2. Be Claude: «Last ned startmalen fra https://github.com/fosenikt/claude_course og pakk ut innholdet i startmal-mappa her.»
 3. Skriv `/start`.
 
 ## Hva ligger her
@@ -20,5 +20,6 @@ retningslinjene våre, så arbeidet følger en felles standard og er trygt på d
 
 ## For Fosen IKT (vedlikehold)
 - Oppdater innhold + hev `VERSION` når retningslinjene endres. Brukerne får beskjed via `/sjekk-oppdatering`.
-- Sett riktig GitHub-adresse i `README.md`, nettsiden og `sjekk-oppdatering.md`.
+- Malen bor i `startmal/` i repoet `fosenikt/claude_course`. Endres adressen, må den
+  oppdateres i `README.md`, `nettside/kom-i-gang/startmal.md` og `sjekk-oppdatering.md`.
 - `docs/`-mappa i brukernes prosjekter skal aldri overskrives ved oppdatering – kun malfilene.

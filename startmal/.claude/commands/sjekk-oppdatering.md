@@ -6,7 +6,7 @@ Sjekk om denne startmalen er oppdatert.
 
 1. Les lokal versjon fra `VERSION` (første linje).
 2. Hent siste versjon fra Fosen IKT:
-   `https://raw.githubusercontent.com/fosen-ikt/startmal/main/VERSION`
+   `https://raw.githubusercontent.com/fosenikt/claude_course/main/startmal/VERSION`
    *(Fosen IKT: bytt til riktig adresse hvis repoet flyttes.)*
 3. Sammenlign versjonsnumrene:
    - **Likt:** si kort at malen er oppdatert. Ferdig.

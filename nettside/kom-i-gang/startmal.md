@@ -7,10 +7,8 @@ Startmalen gir Claude retningslinjene våre, så den jobber på «Fosen-måten»
 Åpne mappen der prosjektet skal ligge, og skriv til Claude:
 
 ```
-Last ned startmalen fra https://github.com/fosen-ikt/startmal og pakk den ut her.
+Last ned startmalen fra https://github.com/fosenikt/claude_course og pakk ut innholdet i startmal-mappa her.
 ```
-
-*(Lenken får du av Fosen IKT.)*
 
 ## Start en oppgave
 
