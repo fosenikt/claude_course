@@ -50,6 +50,8 @@ systemer (krever tilgang og sikkerhet IKT styrer). Personen kan fortsatt bygge s
 involver Fosen IKT i disse to tilfellene.
 
 ## Arbeidsmåte
+- **Ett prosjekt per mappe.** Malen gjelder mappa den ligger i. Kommer brukeren med en ny,
+  urelatert oppgave, foreslå å opprette en egen mappe med egen startmal – ikke en undermappe her.
 - Hold løsninger **så enkle som mulig**. Velg minste løsning som dekker behovet.
 - Standard språk for skript og analyse: **Python**. Stack for apper avklares i `/start`.
 - Rydd arbeidsfiler: rådata i `data/`, resultater i `resultat/`, kode i `src/` eller prosjektroten.

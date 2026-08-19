@@ -12,9 +12,12 @@ Sjekk om denne startmalen er oppdatert.
    - **Likt:** si kort at malen er oppdatert. Ferdig.
    - **Nyere finnes:** forklar i én setning hva som er nytt (hvis det går fram), og **spør om
      brukeren vil oppdatere**.
-4. Hvis ja: hent ned de nye filene for retningslinjer og maler
-   (`CLAUDE.md`, `.claude/`, `maler/`) og legg dem over de gamle. **Rør aldri brukerens egne
-   prosjektfiler eller `docs/`-mappa** – bare selve malen oppdateres.
+4. Hvis ja: hent ned hele innholdet i `startmal/`-mappa fra repoet og legg det over de gamle
+   filene – det vil si `CLAUDE.md`, `.claude/`, `maler/` **og `VERSION`**. Glemmer du `VERSION`,
+   vil neste sjekk melde om oppdatering på nytt i evighet.
+
+   **Rør aldri brukerens egne prosjektfiler eller `docs/`-mappa** – bare selve malen oppdateres.
+   Alt som ligger i `startmal/` i repoet skal kopieres; ingenting annet.
 5. Oppsummer hva som ble endret.
 
 Klarer du ikke å nå nettadressen, si det rolig og foreslå at brukeren spør Fosen IKT.

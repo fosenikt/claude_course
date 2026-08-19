@@ -13,6 +13,30 @@ Laget og vedlikeholdt av Fosen IKT.
 | `startmal/` | Startmalen brukerne henter inn: `CLAUDE.md`, `/start`-intervju, retningslinjer, maler |
 | `eksempler/` | Ferdig løste, kjørbare eksempler |
 
+## Startmalen
+
+`startmal/` inneholder **kun det som skal kopieres inn i brukerens prosjektmappe** – ingen
+vedlikeholdsfiler. Det gjør nedlastingsinstruksen entydig: «pakk ut innholdet i startmal-mappa
+her», uten unntak brukeren må huske.
+
+| Fil/mappe | Hva det er |
+|-----------|------------|
+| `CLAUDE.md` | Retningslinjene Claude alltid følger i prosjektet |
+| `.claude/commands/start.md` | `/start` – intervjuer brukeren og finner riktig fremgangsmåte |
+| `.claude/commands/sjekk-oppdatering.md` | `/sjekk-oppdatering` – sjekker om malen er oppdatert |
+| `.claude/skills/fosen-retningslinjer/` | Byggeregler som lastes inn automatisk |
+| `maler/docs/` | Maler for prosjektets `docs/`-mappe |
+| `VERSION` | Versjon av malen (brukes til oppdateringssjekk) |
+
+### Vedlikehold
+- Hev `VERSION` når retningslinjene endres. Brukerne får beskjed via `/sjekk-oppdatering`.
+- **Legg aldri filer i `startmal/` som ikke skal havne i brukerprosjekter.** Dokumentasjon om
+  malen hører hit, i denne fila.
+- Endres repo-adressen, må den oppdateres to steder:
+  `nettside/kom-i-gang/startmal.md` og `startmal/.claude/commands/sjekk-oppdatering.md`.
+- `docs/`-mappa i brukernes prosjekter skal aldri overskrives ved oppdatering – kun malfilene.
+- Brukerveiledningen bor på nettsiden (`nettside/kom-i-gang/startmal.md`), ikke her.
+
 ## Eksempler
 
 - **`eksempler/landbruk-driveplikt/`** – engangs-analyse av tre offentlige datasett (filer).
