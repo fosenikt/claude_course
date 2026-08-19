@@ -30,10 +30,9 @@ Data er fritt tilgjengelig under norsk lisens for offentlige data (NLOD).
 Per anløp: skip, type, havn, ankomst (eta), avgang (etd) og timer i havn. Pluss en
 oppsummering per skip (antall anløp + totale timer) – grunnlaget for fakturering.
 
-!!! merk
-    Se gjennom resultatet med et menneskeøye. På ekte data dukker det opp f.eks. fartøy
-    som ligger permanent fortøyd (urealistisk mange timer) – de skal neppe faktureres som
-    vanlige anløp.
+> **Merk:** Se gjennom resultatet med et menneskeøye. På ekte data dukker det opp f.eks.
+> fartøy som ligger permanent fortøyd (urealistisk mange timer) – de skal neppe faktureres
+> som vanlige anløp.
 
 ## Hva dette eksempelet viser i kurset
 - At Claude kan hente data fra et **åpent API**, ikke bare filer.

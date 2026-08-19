@@ -5,15 +5,18 @@
 ```mermaid
 graph TD
     A[Jeg har en oppgave] --> B{App, eller bare et svar?}
-    B -->|Svar/rapport| C[Analysere filer]
-    B -->|Kjøre igjen| D[Automatisere oppgave]
+    B -->|Svar/rapport| C[1. Analysere filer]
+    B -->|Kjøre igjen| D[2. Automatisere oppgave]
     B -->|App| E{Flere brukere?}
-    E -->|Bare meg| F[Lokal app]
-    E -->|Ja| G{Innlogging/andre systemer?}
-    G -->|Nei| H[Enkel intern app]
-    G -->|Innlogging| I[App med innlogging]
-    G -->|Andre systemer| J[App med integrasjon]
+    E -->|Bare meg| F[3. Lokal app]
+    E -->|Ja| G{Kobling mot egne systemer?}
+    G -->|Nei| H[4. App for flere]
+    G -->|Ja| I[5. App med integrasjon]
 ```
+
+Type 1–3 gjør du selv. Type 4 og 5 kan du gjerne bygge selv også, men da
+[må Fosen IKT bistå](../hva-kan-loses.md#når-bør-du-koble-inn-fosen-ikt): med drift når
+flere skal bruke løsningen, og med tilgang og sikkerhet når den kobles mot egne systemer.
 
 ## docs-mappa
 

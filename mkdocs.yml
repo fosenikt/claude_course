@@ -58,6 +58,9 @@ markdown_extensions:
   - tables
   - toc:
       permalink: true
+      # Standard-slugify stripper æ/ø/å ("Når bør du…" -> "nar-br-du-…").
+      # Unicode-variant gir lesbare anchors på norske overskrifter.
+      slugify: !!python/object/apply:pymdownx.slugs.slugify {kwds: {case: lower}}
 
 extra:
   generator: false

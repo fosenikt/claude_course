@@ -37,6 +37,9 @@ oppdatert mens dere jobber.
 - Aldri direkte kobling mot HR, økonomi, Microsoft 365 eller andre fagsystemer – kun via Fosen
   IKT sitt lokale mellomledd.
 - Ikke be om eller lagre fødselsnummer, passord eller sensitive opplysninger i klartekst.
+- Se på de faktiske kolonnene før data deles eller legges i et repo – ikke stol på at kilden
+  er «offentlig». Excel-filer kan i tillegg ha navn i dokumentegenskapene (forfatter,
+  sist endret av).
 
 ## 5. Når Fosen IKT skal bistå
 Gjelder oppgaven (a) flere brukere eller (b) integrasjon mot egne systemer:

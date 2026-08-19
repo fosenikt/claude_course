@@ -13,6 +13,12 @@ sensitive dataene faktisk er. Spørsmålet er ikke «er dette persondata?», men
 | 🟠 **Personopplysninger** | Navn koblet til noe, e-post, lønn | Fjern det du ikke trenger · testdata først |
 | 🔴 **Sensitive** | Fødselsnummer, helse, barn, straff | Ikke uten Fosen IKT |
 
+!!! tip "Sjekk kolonnene, ikke kildens rykte"
+    En offentlig kilde kan likevel levere en fil med navn i. Eksempeldataene i
+    [driveplikt-eksempelet](../eksempler/driveplikt.md) kom fra Landbruksdirektoratet, men
+    hadde 948 navngitte privatpersoner i en kolonne analysen aldri brukte – de ble tømt før
+    fila ble delt. **Organisasjonsnavn er 🟢. Personnavn er 🟠, uansett hvor åpen kilden er.**
+
 ## Tre kjøreregler
 
 1. **Fjern det du ikke trenger.** Ofte trenger analysen bare tall og ID – ikke navn.

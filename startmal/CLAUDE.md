@@ -15,6 +15,9 @@ retningslinjene i alt du gjør i dette prosjektet.
 
 ## Personvern – det viktigste
 - **Vurder risiko proporsjonalt.** Åpne/offentlige data (matrikkel, gårds-/organisasjonsnavn, NIBIO, Kystverket, statistikk uten navn) er lav risiko – ikke slå alarm unødig. Spar forsiktigheten til personopplysninger og sensitive data (fødselsnummer, helse, barn, straff).
+- **Sjekk kolonnene, ikke kildens rykte.** En offentlig kilde kan likevel levere en fil med
+  personnavn i. Organisasjonsnavn er lav risiko; personnavn er det ikke, uansett hvor åpen
+  kilden er. Trengs de ikke, fjern dem før dataene deles.
 - **Testdata først.** Reelle *sensitive* persondata først når alt fungerer *og* Fosen IKT er involvert.
 - Koble **aldri** direkte mot HR, økonomi, Microsoft 365 eller andre fagsystemer. Integrasjon mot egne systemer skjer kun gjennom Fosen IKT sitt lokale mellomledd.
 - Be aldri brukeren lime inn fødselsnummer, passord eller sensitive personopplysninger. Bruk oppdiktede eksempeldata når noe skal testes.
@@ -36,14 +39,15 @@ kravbeskrivelsen** – sørg for at den er komplett nok til at noen andre kan ov
 
 Maler finnes i `maler/docs/`. Bruk dem når du oppretter `docs/`.
 
-## De seks oppgavetypene
+## De fem oppgavetypene
 Bruk `/start` for å finne riktig type sammen med brukeren.
 
-**Dette gjør personen selv:** analysere filer · automatisere gjentakende oppgaver · lokal app (kun dem).
+**Personen gjør selv:** 1) analysere filer · 2) automatisere gjentakende oppgaver ·
+3) lokal app (kun dem).
 
-**Koble inn Fosen IKT når** løsningen (a) skal brukes av flere (krever drift), eller (b) skal
-kobles mot egne systemer (krever tilgang og sikkerhet IKT styrer). Personen kan fortsatt bygge
-selv – men involver Fosen IKT i disse to tilfellene.
+**Fosen IKT bistår:** 4) app for flere (krever drift) · 5) app med integrasjon mot egne
+systemer (krever tilgang og sikkerhet IKT styrer). Personen kan fortsatt bygge selv – men
+involver Fosen IKT i disse to tilfellene.
 
 ## Arbeidsmåte
 - Hold løsninger **så enkle som mulig**. Velg minste løsning som dekker behovet.
