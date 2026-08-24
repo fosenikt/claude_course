@@ -10,6 +10,13 @@ Startmalen gir Claude retningslinjene våre, så den jobber på «Fosen-måten»
 Last ned startmalen fra https://github.com/fosenikt/claude_course og pakk ut innholdet i startmal-mappa her.
 ```
 
+!!! warning "Start Claude Code på nytt etterpå"
+    Kommandoer som `/start` leses inn når økta begynner. Henter du malen midt i en økt, finnes
+    ikke `/start` ennå – lukk og åpne Claude Code-panelet, eller åpne mappa på nytt.
+
+    Virker `/start` likevel ikke: skriv **«start en ny oppgave»** med vanlige ord i stedet.
+    Samme resultat.
+
 ## Én mappe per prosjekt
 
 Startmalen hører til **ett** prosjekt. Skal du løse noe nytt, lag en ny mappe og hent malen
@@ -30,7 +37,8 @@ Fosen IKT som den er.
 /start
 ```
 
-Claude intervjuer deg på norsk og setter i gang.
+Claude intervjuer deg på norsk – ett spørsmål av gangen – og setter i gang.
+Finnes ikke kommandoen, skriv **«start en ny oppgave»** i stedet.
 
 ## Sjekk oppdateringer
 
@@ -41,3 +49,9 @@ Sjekk om startmalen har en nyere versjon.
 ```
 
 !!! warning "Før persondata: les [GDPR](../trygg-bruk/gdpr.md)."
+
+## Skal løsningen leve videre?
+
+Alt du bygger her kjører på din egen maskin. Skal flere bruke det, eller skal det kobles mot
+egne systemer, se [Fra prototype til drift](../videre/produksjon.md) – kortversjonen er at du
+pusher til GitHub og Fosen IKT tar over. **Ikke skaff egen server, hosting eller domene.**
