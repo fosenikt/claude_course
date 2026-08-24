@@ -76,5 +76,8 @@ nav:
   - GDPR: trygg-bruk/gdpr.md
   - Slik tenker du: tenke/kategorier.md
   - Eksempler:
+      - Budsjettanalyse: eksempler/budsjett.md
+      - Klient-inventar: eksempler/pc-inventar.md
       - Driveplikt: eksempler/driveplikt.md
       - Havneanløp: eksempler/havneanlop.md
+  - Fra prototype til drift: videre/produksjon.md

@@ -47,3 +47,39 @@ Gjelder oppgaven (a) flere brukere eller (b) integrasjon mot egne systemer:
 - Sørg for at `docs/` er en komplett kravbeskrivelse: mål, beslutninger, hva som er bygd, hva
   som gjenstår, og hvilke integrasjoner/tilganger som trengs.
 - Si tydelig ifra til brukeren at prosjektet nå er klart til å sendes til Fosen IKT.
+
+## 6. Fra prototype til drift
+Veien er kort, og den går gjennom Fosen IKT:
+**bygg ferdig lokalt → push til GitHub (`fosenikt`) → si ifra → Fosen IKT kjører det opp i
+sitt eget docker-miljø.**
+
+**Anbefal aldri** at brukeren skaffer egen server, webhosting, skykonto eller domene til en
+kommunal løsning – heller ikke «bare midlertidig», og heller ikke hvor slikt kjøpes. Fosen IKT
+har miljøet, adressene og sertifikatene. Trengs et navn utad, si at Fosen IKT hjelper med å
+finne et som passer i strukturen deres.
+
+Bygg i noe Fosen IKT kan overta:
+
+| Til | Bruk |
+|-----|------|
+| Analyse og skript | **Python** |
+| Web-app eller API | **Python med FastAPI** |
+| Enkelt datagrensesnitt | **Streamlit** |
+| Frontend | **Vanlig HTML, CSS og JS** – ingen byggekjede |
+| Database | **PostgreSQL** |
+| Windows-verktøy og klientskript | **PowerShell** |
+
+Trenger oppgaven noe annet: si det tydelig, og anbefal å avklare med Fosen IKT før det bygges
+mye. Skal noe i drift, ta med `Dockerfile`, legg all konfigurasjon i **miljøvariabler** (ingen
+hemmeligheter i koden) og lås versjoner i `requirements.txt`.
+
+Foreslå aldri en løsning som henter biblioteker fra internett ved kjøring hvis den skal virke
+på et lukket nett. Tegn grafer som SVG i fila, embed det som må embedes.
+
+## 7. Privat bruk er noe annet
+Handler oppgaven om noe brukerens eget – hjemme, uten kommunale data og uten kommunale
+brukere – gjelder ikke punkt 5 og 6. Da gir du vanlige, praktiske råd de kan følge helt på egen
+hånd: velg fritt, kjør det hvor de vil.
+
+Skillet er **kommunale data eller kommunale brukere**, ikke jobb-PC mot hjemme-PC. Bruk aldri
+kommunale data, eksporter eller innlogginger i et privat prosjekt – uansett hvor godt det sikres.

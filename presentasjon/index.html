@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentasjonsmodus – Fosen IKT</title>
+<style>
+:root{--pap:#F5F7F5;--flt:#fff;--flt2:#EDF1EF;--lin:#D5DEDA;--lin2:#E4EAE7;
+--tx:#15211E;--tx2:#4A5A55;--tx3:#71837D;--ak:#146356;--ak2:#E2EEEA;
+--dis:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+--bod:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+--mon:"Cascadia Mono",Consolas,ui-monospace,monospace}
+@media(prefers-color-scheme:dark){:root{--pap:#0B1211;--flt:#121C1A;--flt2:#18241F;
+--lin:#2A3A35;--lin2:#1F2D29;--tx:#E6EDEA;--tx2:#A8B8B3;--tx3:#7C8F89;
+--ak:#5CC9B1;--ak2:#16302A}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pap);color:var(--tx);font-family:var(--bod);
+font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:52rem;margin:0 auto;padding:0 1.5rem 5rem}
+header{background:var(--flt);border-bottom:1px solid var(--lin);margin-bottom:2.8rem}
+header .wrap{padding-top:3.2rem;padding-bottom:2.4rem}
+.eyebrow{font-family:var(--mon);font-size:.72rem;letter-spacing:.13em;
+text-transform:uppercase;color:var(--ak);margin:0 0 .7rem}
+h1{font-family:var(--dis);font-weight:700;font-size:clamp(2rem,5vw,2.9rem);
+line-height:1.04;letter-spacing:-.022em;margin:0;max-width:24ch}
+.lede{font-size:1.08rem;color:var(--tx2);margin:1.1rem 0 0;max-width:44rem}
+h2{font-family:var(--dis);font-weight:650;font-size:1.3rem;letter-spacing:-.015em;
+margin:2.8rem 0 1rem;padding-bottom:.5rem;border-bottom:1px solid var(--lin)}
+h2:first-of-type{margin-top:0}
+p{margin:0 0 1rem;max-width:44rem}
+a{color:var(--ak)}
+.dekk{display:grid;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));gap:1rem}
+.dekk a{display:block;text-decoration:none;color:inherit;background:var(--flt);
+border:1px solid var(--lin);border-radius:5px;padding:1.3rem 1.4rem;transition:border-color .12s}
+.dekk a:hover{border-color:var(--ak)}
+.dekk .n{font-family:var(--mon);font-size:.68rem;letter-spacing:.13em;
+text-transform:uppercase;color:var(--ak);margin:0 0 .5rem}
+.dekk h3{font-family:var(--dis);font-size:1.24rem;letter-spacing:-.015em;margin:0 0 .45rem}
+.dekk p{font-size:.94rem;color:var(--tx2);margin:0;max-width:none}
+.dekk .for{margin-top:.9rem;font-family:var(--mon);font-size:.72rem;color:var(--tx3)}
+ul.enkel{list-style:none;padding:0;margin:0}
+ul.enkel li{position:relative;padding-left:1.4rem;margin-bottom:.65rem;max-width:44rem}
+ul.enkel li:last-child{margin-bottom:0}
+ul.enkel li::before{content:"";position:absolute;left:.15rem;top:.62em;width:.42rem;
+height:.42rem;border-radius:50%;background:var(--ak)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--lin2);vertical-align:top}
+th{font-family:var(--mon);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+color:var(--tx3);font-weight:500;border-bottom:1px solid var(--lin)}
+tbody tr:last-child td{border-bottom:none}
+code{font-family:var(--mon);font-size:.88em;background:var(--flt2);
+border:1px solid var(--lin2);border-radius:3px;padding:.08em .34em}
+kbd{font-family:var(--mon);font-size:.8em;background:var(--flt);border:1px solid var(--lin);
+border-bottom-width:2px;border-radius:3px;padding:.1em .4em;color:var(--tx2)}
+.boks{background:var(--flt);border-left:3px solid var(--ak);border-radius:0 4px 4px 0;
+padding:1rem 1.2rem;margin:0 0 1rem}
+.boks p{margin:0}
+footer{margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--lin);
+font-size:.86rem;color:var(--tx3)}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <p class="eyebrow">Presentasjonsmodus &middot; Fosen IKT</p>
+  <h1>Kursmateriale du kan presentere</h1>
+  <p class="lede">Lysbilder som selvstendige HTML-filer. Ingen server, ingen internett,
+  ingen PowerPoint – dobbeltklikk og presenter. Samme fil fungerer som oppslagsverk og
+  utdelingsark etterpå.</p>
+</div></header>
+
+<div class="wrap">
+
+<h2>Velg dekk</h2>
+<div class="dekk">
+  <a href="kommune-kurset.html">
+    <p class="n">Dekk 1</p>
+    <h3>Claude Code for Fosen-kommunene</h3>
+    <p>Installasjon, startmal, <code>/start</code>, de fem oppgavetypene, personvern og de to
+    ferdige eksemplene. Avsluttes med en praktisk oppgave.</p>
+    <p class="for">For kommuneansatte &middot; ikke-tekniske &middot; 29 bilder</p>
+  </a>
+  <a href="it-demoer.html">
+    <p class="n">Dekk 2</p>
+    <h3>Claude for IKT-avdelingen</h3>
+    <p>Tjue oppgaver med ferdig førsteprompt til hver. De to første er prøvd i praksis. Avsluttes
+    med hva som skjer når noe skal fra prototype til drift.</p>
+    <p class="for">Internt &middot; teknisk &middot; 37 bilder</p>
+  </a>
+</div>
+
+<h2>Tastatur</h2>
+<table>
+  <tbody>
+    <tr><td><kbd>&rarr;</kbd> <kbd>&larr;</kbd></td><td>Neste og forrige bilde. Også mellomrom, PageUp/PageDown og sveip.</td></tr>
+    <tr><td><kbd>O</kbd></td><td><strong>Oversikt</strong> – hopp rett til et bilde. Bruk denne når noen spør om noe du dekket for tjue bilder siden.</td></tr>
+    <tr><td><kbd>N</kbd></td><td><strong>Presentatørnotat</strong> av og på. Skjult som standard.</td></tr>
+    <tr><td><kbd>D</kbd></td><td>Lyst eller mørkt tema. Velg etter rommet, ikke etter smak.</td></tr>
+    <tr><td><kbd>F</kbd></td><td>Fullskjerm.</td></tr>
+    <tr><td><kbd>?</kbd></td><td>Vis tastaturhjelpen i dekket.</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Skriv ut – ett bilde per side, notatene blir med.</td></tr>
+  </tbody>
+</table>
+<p style="margin-top:1rem">Hver prompt har en <strong>kopier</strong>-knapp. Adressefeltet husker
+hvilket bilde du står på, så du kan laste siden på nytt eller sende en lenke til et bestemt bilde.</p>
+
+<h2>Før du står foran salen</h2>
+<div class="boks">
+  <p><strong>Åpne et tomt VSCode-vindu på en egen mappe før du begynner</strong> – ikke denne
+  repo-mappa. Demonstrerer du deltakerflyten fra kurs-repoet, oppfører Claude seg som en
+  utvikler av kurset, ikke som en assistent for en deltaker.</p>
+</div>
+<ul class="enkel">
+  <li><strong>Kjør de to ferdige eksemplene én gang</strong> før kurset, så du vet at de virker
+  på maskinen du presenterer fra.</li>
+  <li><strong>Sjekk at fotlinja nederst er synlig</strong> på projektoren. Mister du den, mister
+  du bildenummeret.</li>
+  <li><strong>Velg tema etter lyset i rommet</strong> med <kbd>D</kbd>, før folk kommer inn.</li>
+  <li><strong>Del lenka til repoet før du forlater rommet.</strong> Ellers finner ingen dette igjen.</li>
+</ul>
+
+<h2>De to eksemplene som kan kjøres live</h2>
+<table>
+  <thead><tr><th>Eksempel</th><th>Kjør</th><th>Gir</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>Budsjettanalyse</strong><br><code>eksempler/budsjett-analyse/</code></td>
+      <td><code>python src/lag_testdata.py</code><br><code>python src/budsjett.py</code></td>
+      <td>HTML-rapport med grafer, som én selvstendig fil</td>
+    </tr>
+    <tr>
+      <td><strong>Klient-inventar</strong><br><code>eksempler/pc-inventar/</code></td>
+      <td><code>powershell -ExecutionPolicy Bypass -File src\inventar.ps1</code></td>
+      <td>Desktop-app som samler inn og eksporterer</td>
+    </tr>
+  </tbody>
+</table>
+<p style="margin-top:1rem">Begge er raske nok å kjøre live. Vis <strong>resultatet først</strong>,
+prompten etterpå.</p>
+
+<h2>Hold dekkene oppdatert</h2>
+<ul class="enkel">
+  <li>Innholdet er skrevet rett i HTML-fila. Ingen byggesteg – rediger og last siden på nytt.</li>
+  <li><code>dekk.css</code> og <code>dekk.js</code> deles av begge dekk. Ligger de ikke i samme
+  mappe som HTML-fila, virker ikke navigasjonen.</li>
+  <li>Endrer du noe på nettsida som også står i et dekk, oppdater begge. Det finnes ingen
+  automatikk mellom dem – se <code>presentasjon/LES-MEG.md</code>.</li>
+  <li>Nye lysbilder trenger <code>data-seksjon</code> for å havne riktig i oversikten.</li>
+</ul>
+
+<footer>
+  <p>Fosen IKT &middot; kurs-repoet: <code>github.com/fosenikt/claude_course</code></p>
+  <p>Dokumentasjonsnettsida ligger i <code>nettside/</code> og kjøres med <code>mkdocs serve</code>.
+  Denne mappa er for det du viser fra scenen.</p>
+</footer>
+
+</div>
+</body>
+</html>

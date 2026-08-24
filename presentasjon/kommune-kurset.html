@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code for Fosen-kommunene</title>
+<link rel="stylesheet" href="dekk.css">
+</head>
+<body>
+
+<main id="dekk" data-tittel="Claude Code for Fosen-kommunene">
+
+<!-- ============================ ÅPNING ============================ -->
+
+<section class="lysbilde tittel" data-seksjon="Åpning" data-ov="Tittel">
+  <div class="inner">
+    <p class="kicker">Kurs · Fosen IKT</p>
+    <h1>Claude Code for Fosen-kommunene</h1>
+    <p class="lede">Et verktøy som leser <strong>de faktiske filene dine</strong> og gjør jobben.
+      Du forklarer på vanlig norsk. Du trenger ikke kunne kode.</p>
+    <p class="avsender">Fosen IKT</p>
+  </div>
+  <aside class="notat">
+    <p class="tit">Presentatørnotat</p>
+    <ul>
+      <li>Sjekk før du starter: prosjektor viser hele bildet, og <strong>fotlinja nederst er synlig</strong>.</li>
+      <li>Trykk <strong>F</strong> for fullskjerm, <strong>D</strong> om rommet er mørkt, <strong>O</strong> for å hoppe i dekket.</li>
+      <li>Åpne ett tomt VSCode-vindu på en egen mappe før du begynner — ikke denne repo-mappa. Se bilde 11.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="lysbilde" data-seksjon="Åpning" data-ov="Dagens plan">
+  <div class="inner">
+    <p class="kicker">Dagens plan</p>
+    <h2>Fire deler</h2>
+    <ol class="steg">
+      <li><strong>Hva dette er</strong> — og hva det ikke er</li>
+      <li><strong>Kom i gang</strong> — installasjon, startmal, første oppgave</li>
+      <li><strong>Slik tenker du</strong> — fem oppgavetyper, og hvor grensa går</li>
+      <li><strong>Personvern</strong> — vurdere risiko, ikke være redd</li>
+    </ol>
+    <p class="liten mt">Til slutt: du prøver selv på en oppgave du faktisk har.</p>
+  </div>
+  <aside class="notat">
+    <p class="tit">Presentatørnotat</p>
+    <ul>
+      <li>Si tidlig at siste del er praktisk — folk hører bedre når de vet at de skal gjøre noe.</li>
+      <li>Be dem tenke på <strong>én konkret oppgave</strong> mens du snakker. De trenger den på bilde 27.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- ============================ HVA DETTE ER ============================ -->
+
+<section class="lysbilde bolk" data-seksjon="Hva dette er" data-ov="Bolk: Hva dette er">
+  <div class="inner">
+    <p class="kicker">Del 1</p>
+    <h1>Hva dette er</h1>
+    <p class="lede">Og hva det ikke er.</p>
+  </div>
+</section>
+
+<section class="lysbilde" data-seksjon="Hva dette er" data-ov="Du forklarer, den gjør jobben">
+  <div class="inner">
+    <h2>Du forklarer. Den gjør jobben.</h2>
+    <ul class="punkter">
+      <li>Den <strong>leser filene på PC-en din</strong> — PDF, Excel, Word, eksporter fra fagsystemer.</li>
+      <li>Den <strong>sammenstiller og analyserer</strong>, og lager et ferdig produkt: dokument, regneark eller en liten nettside.</li>
+      <li>Den <strong>spør om lov</strong> før den kjører noe eller endrer filer.</li>
+      <li>Du beskriver oppgaven <strong>på norsk</strong>. Ikke pent formulert — bare tydelig.</li>
+    </ul>
+  </div>
+  <aside class="notat">
+    <p class="tit">Presentatørnotat</p>
+    <ul>
+      <li>Det som lander her er «leser <strong>dine</strong> filer». Folk tror det er en chatbot de må lime tekst inn i.</li>
+      <li>«Spør om lov» demper uroen i rommet med én gang. Ta den tidlig.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="lysbilde" data-seksjon="Hva dette er" data-ov="Hva det ikke er">
+  <div class="inner">
+    <h2>Hva det ikke er</h2>
+    <div class="kort">
+      <div>
+        <p class="k">Ikke et fagsystem</p>
+        <p class="v">Den erstatter ikke sak/arkiv, økonomi eller HR. Den jobber på <strong>eksporter</strong> og åpne data.</p>
+      </div>
+      <div>
+        <p class="k">Ikke koblet til noe</p>
+        <p class="v">Den har <strong>ingen tilgang</strong> til systemene våre av seg selv. Kobling skjer bare gjennom Fosen IKT.</p>
+      </div>
+      <div>
+        <p class="k">Ikke ufeilbarlig</p>
+        <p class="v">Den kan ta feil, og gjør det. <strong>Du</strong> er den som ser på resultatet med et menneskeøye.</p>
+      </div>
+    </div>
+    <div class="ramme mt">
+      <p>Den kan ikke kode seg rundt at du ikke vet hva du vil ha. Halve jobben er å si tydelig
+        ifra når den misforstår.</p>
+    </div>
+  </div>
+  <aside class="notat">
+    <p class="tit">Presentatørnotat</p>
+    <ul>
+      <li>Denne finnes for å ta luften ut av både skepsisen og overtroen i rommet, samtidig.</li>
+      <li>Er noen bekymret for datasikkerhet: her, ikke i GDPR-delen, er det naturlige stedet å si «den er ikke koblet til noe».</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- ============================ KOM I GANG ============================ -->
+
+<section class="lysbilde bolk" data-seksjon="Kom i gang" data-ov="Bolk: Kom i gang">
+  <div class="inner">
+    <p class="kicker">Del 2</p>
+    <h1>Kom i gang</h1>
+    <p class="lede">Engangsjobb, ca. 15 minutter.</p>
+  </div>
+</section>
+
+<section class="lysbilde" data-seksjon="Kom i gang" data-ov="Installer: fire steg">
+  <div class="inner">
+    <p class="kicker">Engangsjobb</p>
+    <h2>Installer</h2>
+    <ol class="steg">
+      <li><strong>VSCode</strong> — last ned fra <code>code.visualstudio.com</code>, kjør med standardvalg</li>
+      <li><strong>Claude-konto</strong> — opprett på <code>claude.ai</code> med jobb-e-posten</li>
+      <li><strong>Claude Code i VSCode</strong> — Extensions → søk «Claude Code» → Install → logg inn</li>
+      <li><strong>Test</strong> — skriv i Claude-panelet: <code>Hei! Hva kan du hjelpe meg med?</code></li>
+    </ol>
+    <p class="liten mt">Får du svar på steg 4, er alt klart. Usikker på abonnement? Spør Fosen IKT.</p>
+  </div>
+  <aside class="notat">
+    <p class="tit">Presentatørnotat</p>
+    <ul>
+      <li>Ikke bruk kurstid på å installere sammen med hele rommet — det tar ti minutter og alle blir stående på ulike steg.</li>
+      <li>Har de installert på forhånd: vis steg 4 live, det tar tjue sekunder og beviser at det virker.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="lysbilde" data-seksjon="Kom i gang" data-ov="Én mappe per prosjekt">
+  <div class="inner">
+    <h2>Én mappe per prosjekt</h2>
+    <div class="rad smal">
+      <div>
+        <p>Claude jobber i <strong>mappa du står i</strong>. Skal du løse noe nytt, lag en ny mappe
+          og hent malen på nytt der.</p>
+        <p>Ikke legg den nye oppgaven som en undermappe i den gamle.</p>
+      </div>
+      <pre class="tre">C:\claude\
+├── <b>leieavtaler-2026\</b>   <i>← ett prosjekt</i>
+└── <b>vernerunde\</b>         <i>← et annet</i></pre>
+    </div>
+    <div class="ramme mt">
+      <p>Da vet Claude alltid hvilken <code>docs</code>-mappe som gjelder, og hele mappa kan sendes
+        videre til Fosen IKT som den er.</p>
+    </div>
+  </div>
+  <aside class="notat">
+    <p class="tit">Presentatørnotat</p>
+    <ul>
+      <li>Dette er den vanligste feilen i praksis: alt havner i én mappe, og prosjektene blander seg.</li>
+      <li>Vis gjerne at du <strong>oppretter mappa i Utforsker</strong> og åpner den i VSCode med «Open Folder».</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="lysbilde" data-seksjon="Kom i gang" data-ov="Hent startmalen">
+  <div class="inner">
+    <p class="kicker">Steg 2 av 3</p>
+    <h2>Hent startmalen</h2>
+    <p>Malen gir Claude retningslinjene våre, så den jobber på Fosen-måten. Åpne mappa der
+      prosjektet skal ligge, og skriv:</p>
+    <div class="promptmerke"><span>Lim inn i Claude</span></div>
+    <pre class="prompt"><code>Last ned startmalen fra <span class="url">https://github.com/fosenikt/claude_course</span>
+og pakk ut innholdet i startmal-mappa her.</code></pre>
+    <div class="ramme pass mt">
+      <p class="tit">Viktig</p>
+      <p>Når malen er hentet: <strong>start Claude Code på nytt</strong> (lukk og åpne panelet, eller
+        åpne mappa på nytt). Først da blir <code>/start</code> tilgjengelig.</p>
+    </div>
+  </div>
+  <aside class="notat">
+    <p class="tit">Presentatørnotat</p>
+    <ul>
+      <li><strong>Dette er stedet det pleier å knekke.</strong> Kommandoer som <code>/start</code> leses inn når økta begynner
+        — laster du ned malen midt i økta, finnes den ikke ennå.</li>
+      <li>Virker <code>/start</code> likevel ikke: skriv <em>«start en ny oppgave»</em> med vanlige ord. Samme resultat.
+        Ha den setningen klar, så stopper ikke kurset.</li>
+      <li>Presenterer du fra kurs-repoet: den mappa har <strong>ikke</strong> malen i rota. Bruk et tomt vindu.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="lysbilde" data-seksjon="Kom i gang" data-ov="/start">
+  <div class="inner">
+    <p class="kicker">Steg 3 av 3</p>
+    <h2><code>/start</code></h2>
+    <p>Claude intervjuer deg på norsk — ett spørsmål av gangen — og finner ut hva slags oppgave
+      dette er. Den spør om:</p>
+    <ul class="punkter tett">
+      <li>Hva du ønsker å oppnå, med dine egne ord</li>
+      <li>Hvilke filer eller data du har, og hvor de ligger</li>
+      <li>Om dataene inneholder personopplysninger</li>
+      <li>Om bare du skal bruke resultatet, eller flere</li>
+      <li>Om det skal kjøres én gang, gjentas, eller leve over tid</li>
+    </ul>
+    <div class="ramme mt">
+      <p>Du trenger <strong>ikke</strong> vite hvilken «type» oppgaven din er. Det er hele poenget med intervjuet.</p>
+    </div>
+  </div>
+  <aside class="notat">
+    <p class="tit">Presentatørnotat</p>
+    <ul>
+      <li>Kjør dette <strong>live</strong> hvis du bare skal kjøre én ting live. Det er øyeblikket folk skjønner det.</li>
+      <li>Bruk en ekte oppgave fra rommet, ikke en du har forberedt. Effekten er en annen.</li>
+      <li>Går det galt: si det høyt og fortsett. «Den misforsto — se hva jeg gjør nå» er faktisk en god demo.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- ============================ SLIK TENKER DU ============================ -->
+
+<section class="lysbilde bolk" data-seksjon="Slik tenker du" data-ov="Bolk: Slik tenker du">
+  <div class="inner">
+    <p class="kicker">Del 3</p>
+    <h1>Slik tenker du</h1>
+    <p class="lede"><code>/start</code> gjør dette for deg — men her er tankegangen.</p>
+  </div>
+</section>
+
+<section class="lysbilde bred" data-seksjon="Slik tenker du" data-ov="De fem oppgavetypene">
+  <div class="inner">
+    <h2>De fem oppgavetypene</h2>
+    <table>
+      <thead><tr><th>#</th><th>Type</th><th>Når</th><th>Hvem</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1</strong></td><td><strong>Analysere filer</strong></td><td>Du vil ha et svar eller en rapport, én gang</td><td>Du selv</td></tr>
+        <tr><td><strong>2</strong></td><td><strong>Automatisere oppgave</strong></td><td>Samme jobb gjentas jevnlig</td><td>Du selv</td></tr>
+        <tr><td><strong>3</strong></td><td><strong>Lokal app</strong></td><td>Et verktøy bare du bruker</td><td>Du selv</td></tr>
+        <tr><td><strong>4</strong></td><td><strong>App for flere</strong></td><td>Flere skal ha tilgang</td><td>Du + Fosen IKT <span class="liten">(drift)</span></td></tr>
+        <tr><td><strong>5</strong></td><td><strong>App med integrasjon</strong></td><td>Må kobles mot egne systemer</td><td>Du + Fosen IKT <span class="liten">(tilgang, sikkerhet)</span></td></tr>
+      </tbody>
+    </table>
+    <p class="liten mt">Type 4 og 5 kan du gjerne bygge selv også — men involver oss.</p>
+  </div>
+  <aside class="notat">
+    <p class="tit">Presentatørnotat</p>
+    <ul>
+      <li>Skillet som betyr noe er <strong>1–3 mot 4–5</strong>. Nummereringen er bare til for å ha et felles språk.</li>
+      <li>Ikke drill tabellen. Neste fire bilder tar én type hver.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="lysbilde" data-seksjon="Slik tenker du" data-ov="1 · Analysere filer">
+  <div class="inner">
+    <p class="kicker">Type 1 · du gjør det selv</p>
+    <h2>Analysere filer</h2>
+    <p class="lede">Claude leser dokumentene dine, sammenstiller og analyserer innholdet, og gir
+      deg et ferdig resultat.</p>
+    <div class="kort mt">
+      <div><p class="k">Inn</p><p class="v">PDF, Excel, Word, CSV — også rotete eksporter med semikolon og desimalkomma</p></div>
+      <div><p class="k">Ut</p><p class="v">Tekst, regneark eller en liten nettside — det du ber om</p></div>
+      <div><p class="k">Typisk</p><p class="v">«Hva står egentlig i disse 200 protokollene?»</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="lysbilde" data-seksjon="Slik tenker du" data-ov="2 · Automatisere">
+  <div class="inner">
+    <p class="kicker">Type 2 · du gjør det selv</p>
+    <h2>Automatisere gjentakende oppgaver</h2>
+    <p class="lede">Claude lager et lite skript som gjør repetisjonen for deg.</p>
+    <div class="ramme mt">
+      <p>Eksporterer du en Excel-fil fra et fagsystem som du må justere <strong>på samme måte hver
+        gang</strong> — det kan gjøres automatisk, helt uten kodekunnskap.</p>
+    </div>
+    <p class="liten">Du kjører skriptet når du vil. Det ligger på din maskin.</p>
+  </div>
+  <aside class="notat">
+    <p class="tit">Presentatørnotat</p>
+    <ul>
+      <li>Spør rommet: «hva gjør du manuelt hver måned?» Svarene her er ofte de beste kandidatene i hele kurset.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="lysbilde" data-seksjon="Slik tenker du" data-ov="3 · Lokal app">
+  <div class="inner">
+    <p class="kicker">Type 3 · du gjør det selv</p>
+    <h2>Lokal app på din egen maskin</h2>
+    <p class="lede">Hent data fra Excel eller åpne datakilder, sett dem sammen, og få et lite
+      verktøy bare du bruker.</p>
+    <ul class="punkter mt">
+      <li>Tabeller med <strong>søk og navigering</strong></li>
+      <li><strong>Grafer</strong> og kakediagram</li>
+      <li>Åpnes rett fra fil — ingen server, ingen innlogging</li>
+    </ul>
+  </div>
+</section>
+
+<section class="lysbilde" data-seksjon="Slik tenker du" data-ov="4 og 5 · Når vi må inn">
+  <div class="inner">
+    <p class="kicker">Type 4 og 5 · Fosen IKT bistår</p>
+    <h2>Når bør du koble inn oss?</h2>
+    <div class="rad">
+      <div class="ramme pass">
+        <p class="tit">Type 4 — flere skal ha tilgang</p>
+        <p>En app på din egen maskin når bare deg. Skal flere bruke den, må den <strong>driftes et
+          sted alle når</strong>. Det hjelper vi med.</p>
+      </div>
+      <div class="ramme pass">
+        <p class="tit">Type 5 — kobling mot egne systemer</p>
+        <p>Skal løsningen hente fra eller skrive til HR, økonomi, Microsoft 365 eller andre
+          fagsystemer, krever det <strong>tilgang og sikkerhet vi styrer</strong>.</p>
+      </div>
+    </div>
+    <p class="liten mt">Du kan bygge mye selv — også fullverdige applikasjoner. Dette handler om drift
+      og tilgang, ikke om hvor dyktig du er.</p>
+  </div>
+  <aside class="notat">
+    <p class="tit">Presentatørnotat</p>
+    <ul>
+      <li>Formuleringen som virker: «bygg gjerne — men <strong>ring oss før du setter det i drift</strong>.»</li>
+      <li>Ikke la dette bli en sperre. Poenget er at de skal tørre å begynne.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="lysbilde" data-seksjon="Slik tenker du" data-ov="docs-mappa">
+  <div class="inner">
+    <h2><code>docs</code>-mappa er prosjektets hukommelse</h2>
+    <p>Startmalen lager en <code>docs</code>-mappe i prosjektet ditt. Der skriver Claude ned mål,
+      beslutninger og fremgang mens dere jobber.</p>
+    <table class="kompakt mt">
+      <tbody>
+        <tr><td><code>mål.md</code></td><td>Hva skal løses, for hvem, hvorfor</td></tr>
+        <tr><td><code>beslutninger.md</code></td><td>Valg som er tatt, og hvorfor</td></tr>
+        <tr><td><code>fremgang.md</code></td><td>Hva er gjort, hva gjenstår</td></tr>
+        <tr><td><code>oppgaver.md</code></td><td>Konkret to-do</td></tr>
+        <tr><td><code>arkitektur.md</code></td><td>Hvordan løsningen er bygd</td></tr>
+      </tbody>
+    </table>
+    <div class="ramme mt">
+      <p>Ta opp tråden når som helst: <strong>«les docs-mappa»</strong>. En kollega kan overta uten
+        møte — og <code>docs</code>-mappa <strong>er</strong> kravbeskrivelsen når noe går videre til oss.</p>
+    </div>
+  </div>
+  <aside class="notat">
+    <p class="tit">Presentatørnotat</p>
+    <ul>
+      <li>Dette er det minst spennende og mest verdifulle bildet i dekket. Ikke skynd deg gjennom det.</li>
+      <li>Argumentet som treffer saksbehandlere: «du slipper å forklare alt på nytt neste måned.»</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- ============================ PERSONVERN ============================ -->
+
+<section class="lysbilde bolk" data-seksjon="Personvern" data-ov="Bolk: Personvern">
+  <div class="inner">
+    <p class="kicker">Del 4</p>
+    <h1>Personvern</h1>
+    <p class="lede">Dette handler om å vurdere risiko — ikke om å være redd.</p>
+  </div>
+</section>
+
+<section class="lysbilde bred" data-seksjon="Personvern" data-ov="Risikotrappa">
+  <div class="inner">
+    <h2>Risikotrappa</h2>
+    <p>Spørsmålet er ikke «er dette persondata?», men
+      <strong>«hva er konsekvensen hvis det kom på avveie?»</strong></p>
+    <table class="mt">
+      <thead><tr><th>Datatype</th><th>Eksempel</th><th>Hva du gjør</th></tr></thead>
+      <tbody>
+        <tr><td><span class="merke ok">Åpne</span></td><td>Matrikkel, gårds- og organisasjonsnavn, NIBIO, Kystverket, statistikk uten navn</td><td>Bruk fritt — ingen grunn til alarm</td></tr>
+        <tr><td><span class="merke nautral">Interne</span></td><td>Saksnumre, gebyrsatser, lister uten navn</td><td>Tenk deg om, men som regel greit</td></tr>
+        <tr><td><span class="merke warn">Persondata</span></td><td>Navn koblet til noe, e-post, lønn</td><td>Fjern det du ikke trenger · testdata først</td></tr>
+        <tr><td><span class="merke stop">Sensitive</span></td><td>Fødselsnummer, helse, barn, straff</td><td>Ikke uten Fosen IKT</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <aside class="notat">
+    <p class="tit">Presentatørnotat</p>
+    <ul>
+      <li>Poenget med trappa er å <strong>frigjøre</strong> de to øverste trinnene, ikke å skremme med de to nederste.</li>
+      <li>Overdriver du her, gjør ingen noe med åpne data heller. Det er den dyre feilen.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="lysbilde" data-seksjon="Personvern" data-ov="Sjekk kolonnene">
+  <div class="inner">
+    <p class="kicker">Fra våre egne eksempler</p>
+    <h2>Sjekk kolonnene, ikke kildens rykte</h2>
+    <p>Eksempeldataene i driveplikt-eksempelet kom fra Landbruksdirektoratet — en offentlig kilde.
+      Fila hadde likevel <strong>948 navngitte privatpersoner</strong> i en kolonne analysen aldri brukte.</p>
+    <div class="ramme mt">
+      <p>Kolonnene ble tømt før fila ble delt. Analysen trengte dem ikke — den bruker gnr/bnr og areal.
+        Resultatet ble <strong>helt likt</strong>.</p>
+    </div>
+    <div class="ramme pass">
+      <p class="tit">Fellen folk ikke kjenner</p>
+      <p>Excel-filer har navn i <strong>dokumentegenskapene også</strong>, ikke bare i kolonnene.</p>
+    </div>
+    <p class="liten">Organisasjonsnavn er grønt. Personnavn er ikke, uansett hvor åpen kilden er.</p>
+  </div>
+  <aside class="notat">
+    <p class="tit">Presentatørnotat</p>
+    <ul>
+      <li>Bruk dette som en <strong>egen tabbe</strong>, ikke som en advarsel til dem. Det er mer troverdig, og det er sant.</li>
+      <li>Sluttpoenget: kurset kan ikke lære bort «fjern det du ikke trenger» uten å gjøre det selv.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="lysbilde" data-seksjon="Personvern" data-ov="Tre kjøreregler">
+  <div class="inner">
+    <h2>Tre kjøreregler</h2>
+    <ol class="steg">
+      <li><strong>Fjern det du ikke trenger.</strong> Ofte trenger analysen bare tall og ID — ikke navn.</li>
+      <li><strong>Testdata først</strong> når oppgaven gjelder personopplysninger.</li>
+      <li><strong>I tvil = spør.</strong> Det er derfor vi finnes.</li>
+    </ol>
+    <div class="ramme stopp mt">
+      <p class="tit">Absolutt grense</p>
+      <p>Koble <strong>aldri</strong> direkte mot HR, økonomi eller Microsoft 365. Det skjer bare gjennom
+        Fosen IKT sitt lokale mellomledd.</p>
+    </div>
+  </div>
+</section>
+
+<section class="lysbilde" data-seksjon="Personvern" data-ov="Hvordan Claude beskytter deg">
+  <div class="inner">
+    <h2>Hvordan Claude beskytter deg</h2>
+    <ul class="punkter tett">
+      <li>Den <strong>spør om lov</strong> før den kjører kommandoer eller endrer filer.</li>
+      <li>Den <strong>nekter som standard</strong> å lese hemmeligheter — passord, API-nøkler — inn i et svar.</li>
+      <li>Det du deler behandles av Anthropic. Hva som lagres og hvor lenge styres av avtalen
+        Fosen IKT har — spør oss.</li>
+    </ul>
+    <div class="ramme stopp mt">
+      <p class="tit">Men</p>
+      <p>Se dette som ekstra sikkerhetsnett, ikke som din garanti. <strong>Ansvaret for hva du deler er
+        ditt.</strong> Ikke lim inn sensitive opplysninger «fordi Claude nok håndterer det».</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ EKSEMPLER ============================ -->
+
+<section class="lysbilde bolk" data-seksjon="Eksempler" data-ov="Bolk: To ferdige eksempler">
+  <div class="inner">
+    <p class="kicker">Del 5</p>
+    <h1>To ferdige eksempler</h1>
+    <p class="lede">Kjørbare, på ekte offentlige data. Begge ligger i kurs-repoet.</p>
+  </div>
+</section>
+
+<section class="lysbilde" data-seksjon="Eksempler" data-ov="Driveplikt">
+  <div class="inner">
+    <p class="kicker">Type 1 · engangs-analyse</p>
+    <h2>Driveplikt</h2>
+    <p>Tre offentlige datasett koblet på eiendom, for å finne dyrka jord som verken er omsøkt
+      tilskudd på eller leid bort.</p>
+    <pre class="tre">udokumentert = jordregister − omsøkt − leid</pre>
+    <div class="kort mt">
+      <div><p class="k">På ekte data</p><p class="v"><strong>1293 eiendommer</strong>, 171 mulige oppfølgingssaker — på minutter</p></div>
+      <div><p class="k">Kjør den</p><p class="v"><code>python src/driveplikt.py</code></p></div>
+    </div>
+    <div class="ramme mt">
+      <p><strong>Se resultatet med et menneskeøye:</strong> 479 rader får negativt areal — mer omsøkt enn
+        registrert. Det er datakvalitetsavvik, ikke lovbrudd. Rapporten er et utgangspunkt for
+        saksbehandling, ikke en dom.</p>
+    </div>
+  </div>
+  <aside class="notat">
+    <p class="tit">Presentatørnotat</p>
+    <ul>
+      <li>Den siste ramma er det viktigste på bildet. Et tall ut av Claude er en <strong>hypotese</strong>, ikke et vedtak.</li>
+      <li>Er publikum utenfor landbruk: hopp raskt her, og bruk tiden på neste bilde i stedet.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="lysbilde" data-seksjon="Eksempler" data-ov="Havneanløp">
+  <div class="inner">
+    <p class="kicker">Type 2 · gjentakende skript</p>
+    <h2>Havneanløp</h2>
+    <p>Svarer på en ekte forespørsel: <em>«er det mulig å lage en automatisk liste over alle båter
+      som legger seg til havn i Åfjord kommune, da de skal faktureres?»</em></p>
+    <p>Ja — og uten innlogging, fordi Kystverket har <strong>åpne data</strong>.</p>
+    <div class="kort mt">
+      <div><p class="k">På ekte data</p><p class="v"><strong>18 havner</strong>, 391 anløp i 2023, 78 unike skip</p></div>
+      <div><p class="k">Ut</p><p class="v">Excel: ett anløp per rad, pluss oppsummering per skip</p></div>
+      <div><p class="k">Kjør den</p><p class="v"><code>python src/havneanlop.py</code></p></div>
+    </div>
+    <p class="liten mt">Åpne API-er uten innlogging kan fagpersonen trygt gjøre <strong>selv</strong> — ingen
+      Fosen IKT nødvendig. Men luk ut permanent fortøyde fartøy.</p>
+  </div>
+  <aside class="notat">
+    <p class="tit">Presentatørnotat</p>
+    <ul>
+      <li>Dette er det beste eksempelet å bruke hvis rommet er skeptisk: <strong>en faktisk forespørsel</strong>, løst, med penger i andre enden.</li>
+      <li>Poenget som overføres: «hva har din enhet åpne data om?»</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- ============================ PRØV SELV ============================ -->
+
+<section class="lysbilde bolk" data-seksjon="Prøv selv" data-ov="Bolk: Prøv selv">
+  <div class="inner">
+    <p class="kicker">Del 6</p>
+    <h1>Prøv selv</h1>
+    <p class="lede">Nå er det din oppgave, ikke vår.</p>
+  </div>
+</section>
+
+<section class="lysbilde" data-seksjon="Prøv selv" data-ov="Oppgaven">
+  <div class="inner">
+    <h2>Oppgaven</h2>
+    <ol class="steg">
+      <li>Lag en <strong>tom mappe</strong> til oppgaven, og åpne den i VSCode</li>
+      <li><strong>Hent startmalen</strong>, og start Claude Code på nytt etterpå</li>
+      <li>Skriv <code>/start</code> — eller <em>«start en ny oppgave»</em> hvis kommandoen ikke finnes ennå</li>
+      <li>Svar på intervjuet. <strong>Bruk en oppgave du faktisk har.</strong></li>
+    </ol>
+    <div class="ramme mt">
+      <p>Har du ikke en oppgave klar: ta en fil du bruker jevnlig og spør
+        <em>«hva kan du fortelle meg om denne?»</em></p>
+    </div>
+  </div>
+  <aside class="notat">
+    <p class="tit">Presentatørnotat</p>
+    <ul>
+      <li>Sett en <strong>tidsramme</strong> og si den høyt. 20 minutter fungerer.</li>
+      <li>Gå rundt. De som sitter fast sier det ikke selv.</li>
+      <li>Vanligste hjelpebehov, i rekkefølge: feil mappe åpen · <code>/start</code> finnes ikke ennå · dataene ligger ikke i mappa.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="lysbilde" data-seksjon="Prøv selv" data-ov="Når du står fast">
+  <div class="inner">
+    <h2>Når du står fast</h2>
+    <div class="kort">
+      <div><p class="k">Den misforstår</p><p class="v">Si det rett ut: <strong>«nei, jeg mente …»</strong>. Å rette den er ikke en feil — det er arbeidsmåten.</p></div>
+      <div><p class="k">Den gjør for mye</p><p class="v"><strong>«Stopp. Vis meg ett steg først.»</strong></p></div>
+      <div><p class="k">Du mistet tråden</p><p class="v"><strong>«Les docs-mappa»</strong> — så er den oppdatert igjen.</p></div>
+      <div><p class="k">Du er usikker på data</p><p class="v">Spør Fosen IKT <strong>før</strong>, ikke etter.</p></div>
+    </div>
+    <div class="ramme mt">
+      <p>Og: <code>/sjekk-oppdatering</code> forteller om startmalen har blitt nyere siden du hentet den.</p>
+    </div>
+  </div>
+</section>
+
+<section class="lysbilde tittel" data-seksjon="Prøv selv" data-ov="Hvor finner du dette igjen">
+  <div class="inner">
+    <p class="kicker">Til slutt</p>
+    <h1>Hvor finner du dette igjen</h1>
+    <ul class="punkter mt">
+      <li><strong>Kurs-repoet</strong> — <code>github.com/fosenikt/claude_course</code></li>
+      <li><strong>Dette dekket</strong> — <code>presentasjon/kommune-kurset.html</code>, åpnes rett fra fil</li>
+      <li><strong>Startmalen</strong> — <code>startmal/</code> i samme repo</li>
+      <li><strong>Oss</strong> — når du er usikker, eller når flere skal bruke det du bygde</li>
+    </ul>
+    <p class="avsender">Fosen IKT</p>
+  </div>
+  <aside class="notat">
+    <p class="tit">Presentatørnotat</p>
+    <ul>
+      <li>Del lenka <strong>i chatten eller på e-post før du forlater rommet</strong>. Ellers finner ingen den igjen.</li>
+      <li>Trykk <strong>Ctrl+P</strong> for å skrive ut dekket som utdelingsark — notatene blir med.</li>
+    </ul>
+  </aside>
+</section>
+
+</main>
+
+<script src="dekk.js"></script>
+</body>
+</html>

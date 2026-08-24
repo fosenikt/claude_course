@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude for IKT-avdelingen</title>
+<link rel="stylesheet" href="dekk.css">
+</head>
+<body>
+
+<main id="dekk" data-tittel="Claude for IKT-avdelingen">
+
+<!-- ============================ ÅPNING ============================ -->
+
+<section class="lysbilde tittel" data-seksjon="Åpning" data-ov="Tittel">
+  <div class="inner">
+    <p class="kicker">Internt · Fosen IKT</p>
+    <h1>Claude for IKT-avdelingen</h1>
+    <p class="lede">Tjue oppgaver Claude løser, <strong>med ferdig førsteprompt til hver</strong>.
+      De to første er prøvd i praksis og virket.</p>
+    <p class="avsender">Fosen IKT</p>
+  </div>
+  <aside class="notat">
+    <p class="tit">Presentatørnotat</p>
+    <ul>
+      <li><strong>F</strong> fullskjerm · <strong>D</strong> mørkt tema · <strong>O</strong> oversikt · <strong>N</strong> dette notatet.</li>
+      <li>Hver prompt har en <strong>kopier</strong>-knapp. Bruk den — ikke skriv av fra skjermen.</li>
+      <li>Start med bolk 1: de to som allerede er verifisert. Da har du rommet med deg før du går ut på tynnere is.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="lysbilde" data-seksjon="Åpning" data-ov="Slik bruker du dette">
+  <div class="inner">
+    <h2>Slik bruker du dette</h2>
+    <ol class="steg">
+      <li><strong>Lag en tom mappe</strong> til oppgaven og åpne den i VSCode. Claude jobber i mappa du står i.</li>
+      <li><strong>Lim inn prompten.</strong> Bytt ut det som står i klammer. Du trenger ikke formulere det pent.</li>
+      <li><strong>Svar underveis.</strong> Den spør om lov før den kjører noe. Si ifra når den misforstår — det er halve jobben.</li>
+    </ol>
+    <div class="ramme mt">
+      <p>Alle datakildene er kalt fra vårt eget nettverk <strong>19. august</strong> og virket da —
+        inkludert de som ikke gjorde det, så du slipper å finne det ut selv.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PRØVD OG VIRKER ============================ -->
+
+<section class="lysbilde bolk" data-seksjon="Prøvd og virker" data-ov="Bolk: Prøvd og virker">
+  <div class="inner">
+    <p class="kicker">Bolk 1 · verifisert i praksis</p>
+    <h1>Prøvd, og det virket</h1>
+    <p class="lede">Begge disse ble kjørt live sist. De ligger ferdig i repoet, så de kan
+      startes på under et minutt.</p>
+  </div>
+</section>
+
+<section class="lysbilde" data-seksjon="Prøvd og virker" data-ov="A · Budsjettrapport med grafer">
+  <div class="inner">
+    <p class="kicker">A · virket live</p>
+    <h2>Budsjettrapport → analyse og grafer</h2>
+    <div class="krever">
+      <span class="merke ok">virker</span>
+      <span>Trenger:</span><span class="chip">en Excel-eksport</span><span class="chip">openpyxl</span>
+    </div>
+    <p>Excel inn, ferdig HTML-rapport ut: avvik per ansvar, største overskridelser, og
+      grafer tegnet rett i sida. <strong>Ingen graf-bibliotek</strong> — den lager SVG, så rapporten
+      kan åpnes offline og sendes videre som én fil.</p>
+    <div class="promptmerke"><span>Lim inn i Claude</span></div>
+    <pre class="prompt"><code>Les budsjettrapporten i data/-mappa. Den har budsjett og regnskap per
+ansvar og tjeneste.
+
+Regn ut avvik i kroner og prosent per rad, og lag en HTML-rapport med:
+- de ti største overskridelsene, med tall
+- forbruk mot budsjett per ansvar, som stolpediagram
+- en kort tekstlig vurdering av hva som peker seg ut
+
+<span class="hint">Tegn grafene som SVG rett i HTML-fila - ingen eksterne biblioteker.
+Rapporten skal kunne åpnes rett fra fil og sendes videre som én fil.</span></code></pre>
+    <p class="liten mt">Ferdig eksempel: <code>eksempler/budsjett-analyse/</code> — <code>python src/budsjett.py</code></p>
+  </div>
+  <aside class="notat">
+    <p class="tit">Presentatørnotat</p>
+    <ul>
+      <li>Dette er den <strong>tryggeste</strong> demoen i dekket. Den virket, og alle i rommet kjenner et regneark som ser sånn ut.</li>
+      <li>Kjør det ferdige eksempelet først (åpner rapporten i nettleseren), <em>så</em> vis prompten. Resultat før metode.</li>
+      <li>Eksempeldataene er oppdiktede. Si det — ellers spør noen.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="lysbilde" data-seksjon="Prøvd og virker" data-ov="B · Klient-inventar som desktop-app">
+  <div class="inner">
+    <p class="kicker">B · virket live</p>
+    <h2>Klient-inventar som desktop-app</h2>
+    <div class="krever">
+      <span class="merke ok">virker</span>
+      <span>Trenger:</span><span class="chip">ingenting</span><span class="chip">PowerShell + WinForms</span>
+    </div>
+    <p>Et ekte vindu, ikke et konsollskript: samler maskinvare, oppetid, disker, siste KB,
+      Defender-status og sertifikater som utløper — og kan skrive resultatet til JSON/HTML
+      eller sende det til et endepunkt. <strong>Proof of concept for klient-innsamling.</strong></p>
+    <div class="promptmerke"><span>Lim inn i Claude</span></div>
+    <pre class="prompt"><code>Lag en desktop-applikasjon i PowerShell med WinForms som samler inn
+dette om maskinen den kjører på: modell, serienummer, RAM, oppetid,
+OS-versjon og siste installerte KB, ledig plass per disk, Defender sin
+signaturdato, og sertifikater i Cert:\LocalMachine\My som utløper
+innen 90 dager.
+
+Vis resultatet i vinduet, og gi meg knapper for å lagre som JSON og
+som HTML-rapport.
+
+<span class="hint">Den skal kjøre uten administratorrettigheter - hopp over det som krever
+det, og vis tydelig i vinduet hva som ble hoppet over.
+Bruk bare innebygde moduler, ingenting som må installeres.
+Legg inn en "send til server"-knapp, men la endepunktet være
+konfigurerbart og avskrudd som standard.</span></code></pre>
+    <p class="liten mt">Ferdig eksempel: <code>eksempler/pc-inventar/</code> — <code>powershell -ExecutionPolicy Bypass -File src/inventar.ps1</code></p>
+  </div>
+  <aside class="notat">
+    <p class="tit">Presentatørnotat</p>
+    <ul>
+      <li>Dette er demoen som får IKT-folk til å sette seg opp i stolen: <strong>et vindu</strong>, ikke et terminalvindu.</li>
+      <li>Kjør det ferdige eksempelet — det tar noen sekunder å samle inn. Snakk mens det går.</li>
+      <li>«Send til server» er <strong>avskrudd med vilje</strong>. Bruk det som brua til drift-bolken mot slutten: PoC hos deg, endepunkt hos oss.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- ============================ FEM MINUTTER ============================ -->
+
+<section class="lysbilde bolk" data-seksjon="Fem minutter" data-ov="Bolk: Fem minutter">
+  <div class="inner">
+    <p class="kicker">Bolk 2 · ingen nøkler, ingen oppsett</p>
+    <h1>Fem minutter</h1>
+    <p class="lede">Alt her kjører på din egen PC med det du allerede har installert.</p>
+  </div>
+</section>
+
+<section class="lysbilde" data-seksjon="Fem minutter" data-ov="01 · Kan noen spoofe oss?">
+  <div class="inner">
+    <p class="kicker">01</p>
+    <h2>Kan noen sende e-post som ser ut å komme fra oss?</h2>
+    <div class="krever">
+      <span class="merke ok">virker</span>
+      <span>Trenger:</span><span class="chip">ingenting</span><span class="chip">SSB Klass + lokal DNS</span>
+    </div>
+    <p>Sveiper alle 358 norske kommuner og slår opp DMARC-posten deres. Tok <strong>37 sekunder</strong>
+      her, og fant at <strong>77 kommuner kan spoofes</strong> i dag. Våre fire ligger på <code>p=reject</code>.</p>
+    <div class="promptmerke"><span>Lim inn i Claude</span></div>
+    <pre class="prompt"><code>Hent alle norske kommuner fra SSB Klass (klassifikasjon 131) via
+<span class="url">https://data.ssb.no/api/klass/v1/classifications/131/codes?from=2026-01-01</span>
+
+Gjett domenet &lt;kommunenavn&gt;.kommune.no for hver, sjekk med DNS hvilke som
+finnes, og slå opp _dmarc.&lt;domene&gt; (TXT) for de som svarer. Grupper
+resultatet på p=-verdien og lag en tabell.
+
+<span class="hint">Bruk Resolve-DnsName lokalt i PowerShell. Ikke bruk DNS-over-HTTPS
+(dns.google, cloudflare-dns.com) - de blokkeres av nettverket vårt.</span></code></pre>
+  </div>
+  <aside class="notat">
+    <p class="tit">Presentatørnotat</p>
+    <ul>
+      <li>Headline-demoen. 37 sekunder er kort nok å kjøre live — gjør det.</li>
+      <li>Ramm det inn som <strong>en målestokk og et tilbud om hjelp</strong>, ikke en skammeliste. Ikke navngi kommuner fra scenen.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="lysbilde" data-seksjon="Fem minutter" data-ov="02 · Varsel fra egen PC">
+  <div class="inner">
+    <p class="kicker">02</p>
+    <h2>Varsel fra egen PC</h2>
+    <div class="krever">
+      <span class="merke ok">virker</span>
+      <span>Trenger:</span><span class="chip">ingenting</span><span class="chip">System.Windows.Forms</span>
+    </div>
+    <p>Seks linjer gir et Windows-varsel i hjørnet. Ingen moduler å installere. Bytt ut
+      betingelsen med hva du vil bli varslet om.</p>
+    <div class="promptmerke"><span>Lim inn i Claude</span></div>
+    <pre class="prompt"><code>Lag et PowerShell-skript som viser et Windows-varsel når ledig plass på
+C: går under 10 %. Bruk System.Windows.Forms.NotifyIcon, så det ikke
+kreves noen moduler jeg må installere.
+
+<span class="hint">Når det virker: sett det opp som en oppgave i Oppgaveplanlegging som
+kjører hver time, og forklar meg hvordan jeg skrur det av igjen.</span></code></pre>
+  </div>
+</section>
+
+<section class="lysbilde" data-seksjon="Fem minutter" data-ov="03 · Når er strømmen billigst?">
+  <div class="inner">
+    <p class="kicker">03</p>
+    <h2>Når er strømmen billigst i morgen?</h2>
+    <div class="krever">
+      <span class="merke ok">virker</span>
+      <span>Trenger:</span><span class="chip">ingenting</span><span class="chip">hvakosterstrommen.no</span>
+    </div>
+    <p>Timepriser for vår sone inn, de billigste timene ut. Skalerer rett til svømmehall,
+      idrettshall eller ladepunkter — der det faktisk blir penger av det.</p>
+    <div class="promptmerke"><span>Lim inn i Claude</span></div>
+    <pre class="prompt"><code>Hent strømprisene for sone NO3 for i morgen fra
+<span class="url">https://www.hvakosterstrommen.no/api/v1/prices/{år}/{MM-DD}_NO3.json</span>
+
+Fortell meg de fire billigste sammenhengende timene, og de fire
+dyreste. Skriv svaret som én linje jeg kan bruke i et varsel.
+
+<span class="hint">Legg det så opp slik at jeg kan kjøre det hver ettermiddag.</span></code></pre>
+  </div>
+</section>
+
+<section class="lysbilde" data-seksjon="Fem minutter" data-ov="04 · Hva vet PC-en om seg selv?">
+  <div class="inner">
+    <p class="kicker">04</p>
+    <h2>Hva vet PC-en om seg selv?</h2>
+    <div class="krever">
+      <span class="merke ok">virker</span>
+      <span>Trenger:</span><span class="chip">ingenting</span><span class="chip">CIM/WMI</span>
+    </div>
+    <p>Konsoll-varianten av demo B. Alt uten admin. Neste steg er åpenbart: kjør det mot
+      flere maskiner.</p>
+    <div class="promptmerke"><span>Lim inn i Claude</span></div>
+    <pre class="prompt"><code>Lag et PowerShell-skript som samler dette om maskinen den kjører på:
+modell, RAM, oppetid, siste installerte KB-oppdatering, Defender sin
+signaturdato, ledig plass per disk, og sertifikater i Cert:\LocalMachine\My
+som utløper innen 90 dager.
+
+Skriv resultatet til CSV med maskinnavn i filnavnet.
+
+<span class="hint">Det skal fungere uten administratorrettigheter - hopp over det som krever
+det, og si tydelig i utskriften hva som ble hoppet over.</span></code></pre>
+  </div>
+</section>
+
+<section class="lysbilde" data-seksjon="Fem minutter" data-ov="05 · Blir det glatt i natt?">
+  <div class="inner">
+    <p class="kicker">05</p>
+    <h2>Blir det glatt i natt?</h2>
+    <div class="krever">
+      <span class="merke ok">virker</span>
+      <span>Trenger:</span><span class="chip">User-Agent</span><span class="chip">api.met.no</span>
+    </div>
+    <p>Værvarsel for et koordinat, filtrert på temperatur rundt null og nedbør. Grunnlag for
+      å kalle inn brøytevakt eller strø før skolestart.</p>
+    <div class="promptmerke"><span>Lim inn i Claude</span></div>
+    <pre class="prompt"><code>Hent værvarselet for koordinat 63.96, 10.22 fra
+<span class="url">https://api.met.no/weatherapi/locationforecast/2.0/compact</span>
+
+List timene de neste 48 timene der temperaturen er mellom -2 og +2 °C
+og det er meldt nedbør. Det er timene det sannsynligvis blir glatt.
+
+<span class="hint">MET krever en identifiserende User-Agent med kontaktadresse - bruk
+"FosenIKT/1.0 (&lt;min e-post&gt;)", ellers blir du blokkert.</span></code></pre>
+  </div>
+</section>
+
+<!-- ============================ EN HALVTIME ============================ -->
+
+<section class="lysbilde bolk" data-seksjon="En halvtime" data-ov="Bolk: En halvtime">
+  <div class="inner">
+    <p class="kicker">Bolk 3 · ting vi faktisk har behov for</p>
+    <h1>En halvtime</h1>
+    <p class="lede">Her slutter det å være demo. De fire første bruker åpne kilder; de tre siste
+      krever en eksport ut av et system vi eier.</p>
+  </div>
+</section>
+
+<section class="lysbilde" data-seksjon="En halvtime" data-ov="06 · Står noe av vårt på angrepslista?">
+  <div class="inner">
+    <p class="kicker">06</p>
+    <h2>Står noe av vårt på angrepslista?</h2>
+    <div class="krever">
+      <span class="merke ok">virker</span>
+      <span>Trenger:</span><span class="chip">produktliste</span><span class="chip">CISA KEV</span>
+    </div>
+    <p>CISA sin liste over sårbarheter som utnyttes aktivt akkurat nå er 1,5 MB åpen JSON.
+      Krysset mot vår egen produktliste svarer den på spørsmålet ledelsen stiller etter hver nyhetssak.</p>
+    <div class="promptmerke"><span>Lim inn i Claude</span></div>
+    <pre class="prompt"><code>Last ned CISA sin liste over aktivt utnyttede sårbarheter:
+<span class="url">https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json</span>
+
+Les produktlista i data/-mappa (leverandør og produktnavn per rad) og
+finn treff. Vær romslig i matchingen - navn skrives sjelden likt - men
+vis meg hva du matchet på, så jeg kan overprøve deg.
+
+Sorter treffene på dateAdded med nyeste først, og skriv en kort rapport
+med hva vi bør se på først og hvorfor.</code></pre>
+  </div>
+</section>
+
+<section class="lysbilde" data-seksjon="En halvtime" data-ov="07 · Hva mister støtte i år?">
+  <div class="inner">
+    <p class="kicker">07</p>
+    <h2>Hva mister støtte i år?</h2>
+    <div class="krever">
+      <span class="merke ok">virker</span>
+      <span>Trenger:</span><span class="chip">produktliste</span><span class="chip">endoflife.date</span>
+    </div>
+    <p>Støttedatoer for Windows, Server, SQL Server og hundrevis av andre produkter som
+      strukturert JSON. Erstatter et regneark noen vedlikeholder for hånd.</p>
+    <div class="promptmerke"><span>Lim inn i Claude</span></div>
+    <pre class="prompt"><code>Jeg har en liste over produkter og versjoner vi bruker. For hvert
+produkt, hent støttedatoene fra <span class="url">https://endoflife.date/api/{produkt}.json</span>
+(f.eks. windows, windows-server, mssqlserver).
+
+Lag en tabell over alt som mister støtte innen 12 måneder, sortert på
+dato. Marker tydelig det som allerede er ute av støtte.
+
+<span class="hint">Si ifra hvilke produkter du ikke fant på endoflife.date, i stedet for
+å gjette.</span></code></pre>
+  </div>
+</section>
+
+<section class="lysbilde" data-seksjon="En halvtime" data-ov="08 · Finnes leverandørene fortsatt?">
+  <div class="inner">
+    <p class="kicker">08</p>
+    <h2>Finnes leverandørene våre fortsatt?</h2>
+    <div class="krever">
+      <span class="merke ok">virker</span>
+      <span>Trenger:</span><span class="chip">leverandørliste</span><span class="chip">brreg</span>
+    </div>
+    <p>Leverandørlista slått opp mot Enhetsregisteret. Et slikt sveip finner erfaringsmessig
+      alltid noen døde firma det fortsatt ligger avtaler eller faste trekk på.</p>
+    <div class="promptmerke"><span>Lim inn i Claude</span></div>
+    <pre class="prompt"><code>Les leverandørlista i data/-mappa. Den har organisasjonsnummer i én
+kolonne. Slå hver opp i Enhetsregisteret:
+<span class="url">https://data.brreg.no/enhetsregisteret/api/enheter/{orgnr}</span>
+
+Flagg de som er slettet, konkurs, under avvikling, eller har et annet
+navn i registeret enn i lista vår. Skriv resultatet til Excel med én
+fane for treff som krever oppfølging og én med alle.
+
+<span class="hint">Ta med orgnummer og status, men ikke dra inn mer persondata fra
+registeret enn vi trenger.</span></code></pre>
+  </div>
+</section>
+
+<section class="lysbilde" data-seksjon="En halvtime" data-ov="09 · Adressevask">
+  <div class="inner">
+    <p class="kicker">09</p>
+    <h2>Adressevask</h2>
+    <div class="krever">
+      <span class="merke ok">virker</span>
+      <span>Trenger:</span><span class="chip">adresseliste</span><span class="chip">Geonorge</span>
+    </div>
+    <p>Enhver liste med adresser validert mot det offisielle adresseregisteret: finnes adressen,
+      er den skrevet riktig, hvilket gnr/bnr hører den til.</p>
+    <div class="promptmerke"><span>Lim inn i Claude</span></div>
+    <pre class="prompt"><code>Valider adressene i fila i data/-mappa mot Kartverkets adresseregister:
+<span class="url">https://ws.geonorge.no/adresser/v1/sok</span>
+
+Marker hver rad som funnet eller ikke funnet. For de som finnes, legg
+til offisiell skrivemåte, postnummer og gnr/bnr. Lag en egen fane med
+de som ikke ble funnet, så jeg kan se på dem manuelt.
+
+<span class="hint">Viktig: prosent-kod norske tegn i URL-en. ?sok=Åfjord gir HTTP 400,
+?sok=%C3%85fjord gir 200.</span></code></pre>
+  </div>
+</section>
+
+<section class="lysbilde" data-seksjon="En halvtime" data-ov="10 · TLS-karakter">
+  <div class="inner">
+    <p class="kicker">10</p>
+    <h2>TLS-karakter på alt vi publiserer</h2>
+    <div class="krever">
+      <span class="merke ok">virker</span>
+      <span>Trenger:</span><span class="chip">domeneliste</span><span class="chip">SSL Labs</span>
+    </div>
+    <p>Hver publiserte tjeneste gjennom SSL Labs, karakterene samlet i én tabell. Kjørt
+      kvartalsvis blir det dokumentert sikkerhetsoppfølging uten manuelt arbeid.</p>
+    <div class="promptmerke"><span>Lim inn i Claude</span></div>
+    <pre class="prompt"><code>Kjør hvert domene i lista under gjennom SSL Labs:
+<span class="url">https://api.ssllabs.com/api/v3/analyze?host={domene}</span>
+
+Samle karakter, TLS-versjoner som støttes, og sertifikatets utløpsdato
+i en tabell sortert med dårligste karakter først.
+
+Domener: &lt;lim inn lista her&gt;
+
+<span class="hint">API-et er asynkront - du må polle til status blir READY, og vente
+mellom kallene så vi ikke blir rate-begrenset. Vær tålmodig, dette
+tar noen minutter.</span></code></pre>
+  </div>
+  <aside class="notat">
+    <p class="tit">Presentatørnotat</p>
+    <ul>
+      <li>Ikke kjør denne live — den tar minutter. Vis prompten, fortell hva som kommer ut.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="lysbilde" data-seksjon="En halvtime" data-ov="11 · Hva spør folk oss om?">
+  <div class="inner">
+    <p class="kicker">11</p>
+    <h2>Hva spør folk oss om, egentlig?</h2>
+    <div class="krever">
+      <span class="merke warn">krever eksport</span>
+      <span>Trenger:</span><span class="chip">helpdesk-eksport</span>
+    </div>
+    <p>Saker gruppert etter underliggende årsak i stedet for kategorien innmelder valgte.
+      Språkforståelse er den ene tingen et regneark ikke kan.</p>
+    <div class="promptmerke"><span>Lim inn i Claude</span></div>
+    <pre class="prompt"><code>Les eksporten av helpdesk-saker i data/-mappa.
+
+Grupper sakene etter underliggende årsak - ikke etter kategorien
+innmelder valgte, den er ofte feil. Les selve sakstekstene.
+
+Gi meg de ti gjengangerne. For hver: omtrent hvor mange saker, og
+kan den løses med en veiledning, et skript, en endring i systemet,
+eller ingenting av det?
+
+<span class="hint">Sakstekstene kan inneholde navn og telefonnumre. Ikke gjenta dem i
+rapporten - jeg trenger mønsteret, ikke personene.</span></code></pre>
+  </div>
+  <aside class="notat">
+    <p class="tit">Presentatørnotat</p>
+    <ul>
+      <li>Den siste linja i prompten er verdt å lese høyt. Det er slik man ber om en analyse uten å dra persondata gjennom den.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="lysbilde" data-seksjon="En halvtime" data-ov="12 · Logganalyse uten SIEM">
+  <div class="inner">
+    <p class="kicker">12</p>
+    <h2>Logganalyse uten SIEM</h2>
+    <div class="krever">
+      <span class="merke warn">krever eksport</span>
+      <span>Trenger:</span><span class="chip">loggeksport</span>
+    </div>
+    <p>Svarer på «hva skjedde i natt?» uten at det må settes opp et verktøy først.</p>
+    <div class="promptmerke"><span>Lim inn i Claude</span></div>
+    <pre class="prompt"><code>Her er en eksport av hendelsesloggen fra &lt;tidsrom&gt;. Finn mønsteret:
+
+1. Hva gjentar seg, og hvor ofte?
+2. Hva korrelerer i tid - skjedde noe rett før noe annet?
+3. Er det ett enkeltavvik jeg ikke ville tenkt på å lete etter?
+
+<span class="hint">Ikke oppsummer alt. Fortell meg de tre tingene som er verdt å se
+nærmere på, og hvorfor.</span></code></pre>
+  </div>
+</section>
+
+<!-- ============================ VÅRE EGNE OPPGAVER ============================ -->
+
+<section class="lysbilde bolk" data-seksjon="Våre egne oppgaver" data-ov="Bolk: Våre egne oppgaver">
+  <div class="inner">
+    <p class="kicker">Bolk 4 · ingen datakilder involvert</p>
+    <h1>Claude på våre egne oppgaver</h1>
+    <p class="lede">Kategorien folk glemmer, og antakelig den med størst verdi for oss.
+      Ingen integrasjon, ingen API.</p>
+  </div>
+</section>
+
+<section class="lysbilde" data-seksjon="Våre egne oppgaver" data-ov="13 · Forklar koden ingen tør ta i">
+  <div class="inner">
+    <p class="kicker">13</p>
+    <h2>Forklar koden ingen tør ta i</h2>
+    <div class="krever"><span>Trenger:</span><span class="chip">tilgang til kodemappa</span></div>
+    <p>Vi har systemer bare én person forstår, og noen av dem er fra 2022. Claude skriver
+      dokumentasjonen som aldri ble skrevet.</p>
+    <div class="promptmerke"><span>Lim inn i Claude</span></div>
+    <pre class="prompt"><code>Les gjennom dette prosjektet og forklar meg på norsk:
+
+- Hva gjør det, i klartekst?
+- Hvilke eksterne systemer snakker det med, og hvordan autentiserer det seg?
+- Hva skjer hvis det slutter å virke - hvem merker det først?
+- Hva er det mest skjøre i det?
+
+Skriv det som en docs/arkitektur.md jeg kan gi til en kollega som
+aldri har sett koden.
+
+<span class="hint">Si ifra hvis det er noe du ikke klarer å fastslå ut fra koden alene,
+i stedet for å gjette.</span></code></pre>
+  </div>
+  <aside class="notat">
+    <p class="tit">Presentatørnotat</p>
+    <ul>
+      <li>Dette treffer alle i rommet. Alle har et slikt system.</li>
+      <li>Har du et ekte eksempel klart, kjør det live — det er den mest overbevisende demoen vi har internt.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="lysbilde" data-seksjon="Våre egne oppgaver" data-ov="14 · Gamle skript til PowerShell">
+  <div class="inner">
+    <p class="kicker">14</p>
+    <h2>Gamle skript til PowerShell</h2>
+    <div class="krever"><span>Trenger:</span><span class="chip">det gamle skriptet</span></div>
+    <p>Batch- og VBScript-filer som fortsatt kjører i produksjon fordi ingen vet hva de gjør.</p>
+    <div class="promptmerke"><span>Lim inn i Claude</span></div>
+    <pre class="prompt"><code>Dette skriptet kjører i produksjon og ingen vet lenger hva det gjør.
+
+1. Forklar hva det gjør, steg for steg.
+2. Skriv det om til PowerShell, med kommentarer på norsk.
+3. Si tydelig ifra hvis du finner noe som ser ut som en feil, eller
+   noe som må ha sluttet å virke for lenge siden.
+
+<span class="hint">Ikke bare oversett - fortell meg om det i det hele tatt er verdt å
+beholde.</span></code></pre>
+  </div>
+</section>
+
+<section class="lysbilde" data-seksjon="Våre egne oppgaver" data-ov="15 · Kravspek før leverandørmøtet">
+  <div class="inner">
+    <p class="kicker">15</p>
+    <h2>Kravspek før leverandørmøtet</h2>
+    <div class="krever"><span>Trenger:</span><span class="chip">ingenting</span></div>
+    <p>Gå inn i møtet med mål, forutsetninger og integrasjonsbehov skrevet ned — i stedet for
+      å skrive dem etterpå.</p>
+    <div class="promptmerke"><span>Lim inn i Claude</span></div>
+    <pre class="prompt"><code>Vi skal i møte med en leverandør om &lt;hva&gt;. Intervju meg - ett spørsmål
+av gangen - og skriv deretter en docs/-mappe med:
+
+- mål.md: hva vi egentlig prøver å løse, og for hvem
+- forutsetninger: hva som må være på plass hos oss
+- integrasjoner: hvilke av våre systemer dette må snakke med
+- spørsmål.md: det vi må ha svar på i møtet
+
+<span class="hint">Grav litt hvis jeg svarer vagt. Det er lettere å oppdage at vi ikke
+vet hva vi vil ha nå enn i møtet.</span></code></pre>
+  </div>
+</section>
+
+<!-- ============================ STØRRE TING ============================ -->
+
+<section class="lysbilde bolk" data-seksjon="Større ting" data-ov="Bolk: Større ting">
+  <div class="inner">
+    <p class="kicker">Bolk 5 · en halvdag eller mer</p>
+    <h1>Større ting</h1>
+    <p class="lede">Ikke ferdig utredet, men alle datakildene er verifisert åpne.
+      Ta dem som en retning heller enn en oppskrift.</p>
+  </div>
+</section>
+
+<section class="lysbilde" data-seksjon="Større ting" data-ov="16 · Kommunens skjerm">
+  <div class="inner">
+    <p class="kicker">16</p>
+    <h2>Kommunens skjerm</h2>
+    <div class="krever"><span>Kilder:</span><span class="chip">MET</span><span class="chip">strøm</span><span class="chip">Kystdatahuset</span></div>
+    <p>Én lokal side som samler vær, strømpris og havneanløp. Poenget er ikke skjermen, men at
+      den viser hva en lokal app faktisk kan være.</p>
+    <div class="promptmerke"><span>Lim inn i Claude</span></div>
+    <pre class="prompt"><code>Lag en lokal HTML-side som viser tre ting for Åfjord på én skjerm:
+værvarselet fra api.met.no, strømprisen for NO3 i dag, og havneanløp
+fra Kystdatahuset.
+
+Den skal kunne åpnes rett fra fil, uten at jeg må kjøre en server.
+
+<span class="hint">Start enkelt - én kilde først, vis meg den, så legger vi til de
+andre. Ikke bygg alt før jeg har sett noe.</span></code></pre>
+  </div>
+</section>
+
+<section class="lysbilde" data-seksjon="Større ting" data-ov="17 · Vedtak til tabell">
+  <div class="inner">
+    <p class="kicker">17</p>
+    <h2>Vedtak til tabell</h2>
+    <div class="krever">
+      <span class="merke ok">virker</span>
+      <span>Trenger:</span><span class="chip">PDF-ene</span><span class="chip">ingen API</span>
+    </div>
+    <p>Politiske protokoller er PDF-er skrevet for mennesker. Dette er antakelig den største
+      reelle gevinsten for en kommune, og den krever <strong>ingen integrasjon</strong>.</p>
+    <div class="promptmerke"><span>Lim inn i Claude</span></div>
+    <pre class="prompt"><code>Les PDF-ene i data/-mappa. Det er møteprotokoller med politiske vedtak.
+
+Lag en tabell: vedtaksnummer, dato, utvalg, hva som ble besluttet
+(kort), frist, og ansvarlig enhet.
+
+<span class="hint">Marker tydelig de vedtakene som ikke har noen frist, og de der du er
+usikker på hva som egentlig ble besluttet. Ikke fyll inn noe du ikke
+finner i teksten.</span></code></pre>
+  </div>
+  <aside class="notat">
+    <p class="tit">Presentatørnotat</p>
+    <ul>
+      <li>Hvis du bare får solgt <strong>én</strong> idé videre til kommunene, er det denne.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="lysbilde" data-seksjon="Større ting" data-ov="18 · Vegobjekter på kart">
+  <div class="inner">
+    <p class="kicker">18</p>
+    <h2>Vegobjekter på kart</h2>
+    <div class="krever">
+      <span class="merke ok">virker</span>
+      <span>Trenger:</span><span class="chip">X-Client</span><span class="chip">NVDB v4</span>
+    </div>
+    <p>NVDB gir skilt, kummer, rekkverk og stikkrenner per kommune med koordinater. Kombinert
+      med høydedata blir det grunnlag for vedlikeholdsplanlegging.</p>
+    <div class="promptmerke"><span>Lim inn i Claude</span></div>
+    <pre class="prompt"><code>Hent vegobjekter fra NVDB API Les v4:
+<span class="url">https://nvdbapiles.atlas.vegvesen.no/vegobjekter/{type}?kommune=5058</span>
+
+Sjekk først hvilke objekttyper som faktisk finnes i kommunen, og hvor
+mange av hver, før vi velger hva vi skal se på. Plott dem så på et
+enkelt kart.
+
+<span class="hint">Bruk v4, ikke v3 - v3 avvikles og krever søknad. Sett en X-Client-header
+som identifiserer oss.</span></code></pre>
+  </div>
+</section>
+
+<!-- ============================ FRA PROTOTYPE TIL DRIFT ============================ -->
+
+<section class="lysbilde bolk" data-seksjon="Fra prototype til drift" data-ov="Bolk: Fra prototype til drift">
+  <div class="inner">
+    <p class="kicker">Bolk 6 · det viktigste bildet i dekket</p>
+    <h1>Fra prototype til drift</h1>
+    <p class="lede">Alt over kjører på din maskin. Her er hva som skjer når noe skal leve videre.</p>
+  </div>
+</section>
+
+<section class="lysbilde" data-seksjon="Fra prototype til drift" data-ov="Veien videre">
+  <div class="inner">
+    <h2>Veien videre er kort</h2>
+    <ol class="steg">
+      <li><strong>Bygg det ferdig lokalt.</strong> Få det til å virke på din maskin først.</li>
+      <li><strong>Push til GitHub</strong> — <code>fosenikt</code>-organisasjonen. Ta med en <code>docs</code>-mappe som forklarer hva det er.</li>
+      <li><strong>Si ifra til oss.</strong> Vi tar over derfra og kjører det opp i <strong>vårt eget
+        docker-miljø</strong>: adresse, sertifikat, backup, overvåking.</li>
+    </ol>
+    <div class="ramme mt">
+      <p>Du trenger ikke tenke på drift for å begynne. Du trenger bare å <strong>ikke bygge deg
+        inn i et hjørne</strong> — og det er det neste bildet handler om.</p>
+    </div>
+  </div>
+  <aside class="notat">
+    <p class="tit">Presentatørnotat</p>
+    <ul>
+      <li>Dette er svaret på spørsmålet alle sitter med: «og så da?»</li>
+      <li>Vær tydelig på at <strong>vi</strong> tar drift. Ellers begynner folk å google hosting, og da får vi noe vi ikke kan overta.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="lysbilde" data-seksjon="Fra prototype til drift" data-ov="Stacken vi kan overta">
+  <div class="inner">
+    <h2>Bygg i noe vi kan overta</h2>
+    <table class="kompakt">
+      <thead><tr><th>Til</th><th>Bruk</th><th>Hvorfor</th></tr></thead>
+      <tbody>
+        <tr><td>Analyse og skript</td><td><strong>Python</strong></td><td>Standarden vår. Alle kan lese det.</td></tr>
+        <tr><td>Web-app / API</td><td><strong>Python med FastAPI</strong></td><td>Containeriseres rett, ingen overraskelser</td></tr>
+        <tr><td>Enkelt datagrensesnitt</td><td><strong>Streamlit</strong></td><td>Raskest fra ingenting til brukbart</td></tr>
+        <tr><td>Frontend</td><td><strong>Vanlig HTML, CSS og JS</strong></td><td>Ingen byggekjede å vedlikeholde</td></tr>
+        <tr><td>Database</td><td><strong>PostgreSQL</strong></td><td>Det vi allerede drifter</td></tr>
+        <tr><td>Windows-verktøy</td><td><strong>PowerShell</strong></td><td>Finnes på hver klient</td></tr>
+      </tbody>
+    </table>
+    <div class="ramme mt">
+      <p>Skal noe i drift: ta med en <code>Dockerfile</code> og legg all konfigurasjon i
+        <strong>miljøvariabler</strong> — ingen passord i koden.</p>
+    </div>
+    <p class="liten">Trenger oppgaven noe annet? Det er helt greit — snakk med oss <em>før</em> du bygger mye.</p>
+  </div>
+  <aside class="notat">
+    <p class="tit">Presentatørnotat</p>
+    <ul>
+      <li>Dette er en <strong>gjeldende standard</strong>, ikke en lov. Poenget er forutsigbarhet i drift, ikke å begrense folk.</li>
+      <li>Bruker noen noe annet og det virker: ikke skyt det ned i rommet. Ta det etterpå.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="lysbilde" data-seksjon="Fra prototype til drift" data-ov="Ikke skaff dette selv">
+  <div class="inner">
+    <h2>Ikke skaff dette selv</h2>
+    <div class="rad">
+      <div class="ramme stopp">
+        <p class="tit">Ikke gjør</p>
+        <p>Kjøpe <strong>egen server</strong>, <strong>webhosting</strong>, <strong>skykonto</strong> eller
+          <strong>domene</strong> til en kommunal løsning.</p>
+        <p>Heller ikke «bare midlertidig». Det er nesten alltid det som blir permanent.</p>
+      </div>
+      <div class="ramme">
+        <p class="tit">Gjør i stedet</p>
+        <p>Push koden til GitHub og si ifra. <strong>Vi har miljøet, adressene og
+          sertifikatene allerede.</strong></p>
+        <p>Har løsningen behov for et navn utad, hjelper vi med å finne et som passer inn i
+          strukturen vår.</p>
+      </div>
+    </div>
+    <div class="ramme pass mt">
+      <p>Det er ikke et forbud mot å eksperimentere — det er for at du ikke skal ende som
+        personlig eier av en tjeneste kommunen er blitt avhengig av.</p>
+    </div>
+  </div>
+  <aside class="notat">
+    <p class="tit">Presentatørnotat</p>
+    <ul>
+      <li>Grunnen som virker: <strong>fakturaen og ansvaret</strong>. Ingen skal sitte med en kommunal tjeneste på sitt eget kort.</li>
+      <li>Sier noen «men det koster bare femti kroner» — det er ikke prisen som er problemet, det er eierskapet og hva som skjer når de bytter jobb.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="lysbilde" data-seksjon="Fra prototype til drift" data-ov="Hjemme er andre regler">
+  <div class="inner">
+    <p class="kicker">Til slutt om drift</p>
+    <h2>Hjemme gjelder andre regler</h2>
+    <p>Vil du prøve Claude på noe privat — bygge noe til deg selv, lære, tulle med et
+      hobbyprosjekt — er <strong>alt over irrelevant</strong>.</p>
+    <ul class="punkter mt">
+      <li>Da bestemmer du selv, og du kan klare deg <strong>helt på egen hånd</strong>.</li>
+      <li>Skillet er enkelt: <strong>kommunale data eller kommunale brukere</strong> → snakk med oss.
+        Ellers ikke.</li>
+      <li>Bruk aldri kommunale data, eksporter eller innlogginger i et privat prosjekt.</li>
+    </ul>
+    <div class="ramme mt">
+      <p>Og: det er faktisk den beste måten å lære verktøyet. Folk som har tullet med det hjemme
+        er de som får mest ut av det på jobb.</p>
+    </div>
+  </div>
+  <aside class="notat">
+    <p class="tit">Presentatørnotat</p>
+    <ul>
+      <li>Si dette høyt. Ellers tror folk at drift-reglene betyr «ikke bruk Claude».</li>
+      <li>Vi støtter ikke privat bruk — men vi legger heller ingen hindringer i veien.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- ============================ KILDER ============================ -->
+
+<section class="lysbilde bred" data-seksjon="Kilder" data-ov="Åpne kilder">
+  <div class="inner">
+    <p class="kicker">Alle svarte HTTP 200 den 19.08.2026</p>
+    <h2>Åpne kilder — ingenting kreves</h2>
+    <table class="kompakt">
+      <thead><tr><th>Kilde</th><th>Endepunkt</th><th>Godt for</th></tr></thead>
+      <tbody>
+        <tr><td>Enhetsregisteret</td><td><code>data.brreg.no/enhetsregisteret/api/enheter</code></td><td>Leverandører, konkurs</td></tr>
+        <tr><td>Geonorge adresser</td><td><code>ws.geonorge.no/adresser/v1/sok</code></td><td>Adressevask</td></tr>
+        <tr><td>Kartverket stedsnavn</td><td><code>ws.geonorge.no/stedsnavn/v1/navn</code></td><td>Stedsnavn, koordinater</td></tr>
+        <tr><td>Kartverket høydedata</td><td><code>ws.geonorge.no/hoydedata/v1/punkt</code></td><td>Terreng, drenering</td></tr>
+        <tr><td>SSB tabeller</td><td><code>data.ssb.no/api/v0/no/table/{id}</code></td><td>Befolkning, KOSTRA</td></tr>
+        <tr><td>SSB Klass</td><td><code>data.ssb.no/api/klass/v1/classifications/131</code></td><td>Alle kommunenummer</td></tr>
+        <tr><td>Strømpriser</td><td><code>hvakosterstrommen.no/api/v1/prices/…</code></td><td>Timepris per sone</td></tr>
+        <tr><td>UDIR skoler / barnehager</td><td><code>data-nsr.udir.no/v3/enheter</code> · <code>data-nbr…</code></td><td>Alle skoler og barnehager</td></tr>
+        <tr><td>Kystdatahuset</td><td><code>kystdatahuset.no/ws/api/location/time-in-port</code></td><td>Havneanløp</td></tr>
+        <tr><td>CISA KEV</td><td><code>cisa.gov/…/known_exploited_vulnerabilities.json</code></td><td>Sårbarheter utnyttet nå</td></tr>
+        <tr><td>NVD CVE</td><td><code>services.nvd.nist.gov/rest/json/cves/2.0</code></td><td>CVE med CVSS</td></tr>
+        <tr><td>endoflife.date</td><td><code>endoflife.date/api/{produkt}.json</code></td><td>Støttedatoer</td></tr>
+        <tr><td>GitHub advisories</td><td><code>api.github.com/advisories</code></td><td>Sårbarheter i pakker</td></tr>
+        <tr><td>SSL Labs</td><td><code>api.ssllabs.com/api/v3/analyze</code></td><td>TLS-karakter</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="lysbilde bred" data-seksjon="Kilder" data-ov="Krever header · og blindveier">
+  <div class="inner">
+    <h2>Krever at du identifiserer deg</h2>
+    <p class="liten">Ikke en nøkkel, ikke innlogging — bare en header. Uten den blir du avvist.</p>
+    <table class="kompakt mt">
+      <tbody>
+        <tr><td><strong>MET / Yr</strong></td><td><code>api.met.no/weatherapi/locationforecast/2.0</code></td><td>User-Agent med kontaktadresse</td></tr>
+        <tr><td><strong>NVDB v4</strong></td><td><code>nvdbapiles.atlas.vegvesen.no/vegobjekter</code></td><td>X-Client</td></tr>
+        <tr><td><strong>Entur</strong></td><td><code>api.entur.io/journey-planner/v3/graphql</code></td><td>ET-Client-Name, POST</td></tr>
+      </tbody>
+    </table>
+    <h2 class="mt">Ikke bruk tid på disse</h2>
+    <table class="kompakt">
+      <tbody>
+        <tr><td><code>dns.google</code> · <code>cloudflare-dns.com</code></td><td><span class="merke stop">TLS avvist</span></td><td>Blokkeres av vårt eget nettverk. Bruk <code>Resolve-DnsName</code> lokalt.</td></tr>
+        <tr><td>NVE HydAPI · MET Frost · Doffin</td><td><span class="merke stop">401</span></td><td>Krever nøkkel du må søke om</td></tr>
+        <tr><td>NILU luftkvalitet</td><td><span class="merke stop">revokert sert.</span></td><td>Død i praksis</td></tr>
+        <tr><td>crt.sh</td><td><span class="merke stop">502</span></td><td>Nede ved gjentatte forsøk</td></tr>
+        <tr><td>NVDB API Les v3</td><td><span class="merke stop">avvikles</span></td><td>Bruk v4</td></tr>
+        <tr><td>eInnsyn</td><td><span class="merke stop">404</span></td><td>Fant ikke noe åpent API</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="lysbilde" data-seksjon="Kilder" data-ov="To feller som koster tid">
+  <div class="inner">
+    <h2>To feller som koster tid</h2>
+    <div class="stabel">
+      <div class="ramme pass">
+        <p class="tit">1 · Norske tegn må prosent-kodes i URL-er</p>
+        <p><code>?sok=Åfjord</code> gir <strong>HTTP 400</strong> hos Kartverket.
+          <code>?sok=%C3%85fjord</code> gir <strong>200</strong>. Samme felle rammer alle søk med æ, ø og å.</p>
+        <p>Claude vet dette hvis du sier det — derfor står det i promptene.</p>
+      </div>
+      <div class="ramme pass">
+        <p class="tit">2 · Identifiserende header er ikke en nøkkel</p>
+        <p>MET vil ha <code>User-Agent</code> med kontaktadresse, NVDB vil ha <code>X-Client</code>,
+          Entur vil ha <code>ET-Client-Name</code>. Ingen av dem krever registrering — men uten dem
+          blir du avvist, og feilmeldingen sier sjelden hvorfor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lysbilde" data-seksjon="Kilder" data-ov="Før du bruker ekte data">
+  <div class="inner">
+    <h2>Før du bruker ekte data</h2>
+    <p>Alt over bruker åpne kilder eller eksporter fra våre egne systemer. Går du videre til
+      data om personer, gjelder det vanlige: <strong>vurder konsekvensen hvis det kom på avveie,
+      og fjern det du ikke trenger.</strong></p>
+    <div class="ramme mt">
+      <p>En analyse trenger nesten alltid bare ID og tall — ikke navn.</p>
+    </div>
+    <div class="ramme pass">
+      <p class="tit">Ett konkret tips fra våre egne eksempler</p>
+      <p>Excel-filer har navn i <strong>dokumentegenskapene også</strong>, ikke bare i kolonnene.
+        Vi fant 948 privatpersoner i en kolonne analysen aldri brukte.</p>
+    </div>
+  </div>
+</section>
+
+<section class="lysbilde tittel" data-seksjon="Kilder" data-ov="Slutt">
+  <div class="inner">
+    <p class="kicker">Til slutt</p>
+    <h1>Plukk noe som ligner en oppgave du faktisk har</h1>
+    <ul class="punkter mt">
+      <li><strong>Dette dekket</strong> — <code>presentasjon/it-demoer.html</code> i kurs-repoet</li>
+      <li><strong>De to ferdige eksemplene</strong> — <code>eksempler/budsjett-analyse/</code> og <code>eksempler/pc-inventar/</code></li>
+      <li><strong>Fra prototype til drift</strong> — <code>nettside/videre/produksjon.md</code></li>
+    </ul>
+    <p class="liten mt">Statusene er målt fra ett nettverk på én dag. Svarer et endepunkt annerledes
+      hos deg, si ifra så oppdaterer vi lista.</p>
+    <p class="avsender">Fosen IKT</p>
+  </div>
+</section>
+
+</main>
+
+<script src="dekk.js"></script>
+</body>
+</html>

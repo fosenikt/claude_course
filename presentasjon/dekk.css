@@ -1,0 +1,558 @@
+/* Fosen IKT - presentasjonsmotor. Delt av alle dekk i denne mappa.
+   Ingen eksterne ressurser: skal virke offline, rett fra fil. */
+
+:root {
+  --paper:      #F5F7F5;
+  --surface:    #FFFFFF;
+  --surface-2:  #EDF1EF;
+  --line:       #D5DEDA;
+  --line-soft:  #E4EAE7;
+  --text:       #15211E;
+  --text-2:     #4A5A55;
+  --text-3:     #71837D;
+  --accent:     #146356;
+  --accent-2:   #E2EEEA;
+  --kode-bg:    #10201C;
+  --kode-fg:    #DCEAE5;
+  --kode-dim:   #7FA096;
+  --ok:         #2A7048;
+  --ok-bg:      #E4F0E8;
+  --warn:       #8A5A08;
+  --warn-bg:    #F7EDD8;
+  --stop:       #96302E;
+  --stop-bg:    #F7E4E3;
+
+  --display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --body:    "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono:    "Cascadia Mono", Consolas, ui-monospace, "SF Mono", monospace;
+}
+
+html[data-tema="morkt"] {
+  --paper:      #0B1211;
+  --surface:    #121C1A;
+  --surface-2:  #18241F;
+  --line:       #2A3A35;
+  --line-soft:  #1F2D29;
+  --text:       #E6EDEA;
+  --text-2:     #A8B8B3;
+  --text-3:     #7C8F89;
+  --accent:     #5CC9B1;
+  --accent-2:   #16302A;
+  --kode-bg:    #05100E;
+  --kode-fg:    #D2E4DE;
+  --kode-dim:   #6E8B82;
+  --ok:         #6ACF92;
+  --ok-bg:      #14291D;
+  --warn:       #E3B44E;
+  --warn-bg:    #2C2313;
+  --stop:       #F09490;
+  --stop-bg:    #2E1817;
+}
+
+* { box-sizing: border-box; }
+
+/* En rot-fontstorrelse som skalerer med skjermen: alt annet er i rem,
+   sa samme dekk fungerer pa laptop og projektor uten justering. */
+html {
+  font-size: clamp(12px, min(1.12vw, 2.02vh), 30px);
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  font-family: var(--body);
+  color: var(--text);
+  background: var(--paper);
+  line-height: 1.5;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------------- scenen ---------------- */
+
+#dekk { position: fixed; inset: 0; }
+
+.lysbilde {
+  position: absolute;
+  inset: 0;
+  display: none;
+  padding: 3.4rem 4rem 4.2rem;
+  overflow: hidden;
+}
+.lysbilde.aktiv { display: flex; flex-direction: column; justify-content: center; }
+
+.inner { width: 100%; max-width: 54rem; margin: 0 auto; }
+.bred .inner { max-width: 68rem; }
+
+/* ---------------- typografi ---------------- */
+
+.kicker {
+  font-family: var(--mono);
+  font-size: .78rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 .9rem;
+}
+
+.lysbilde h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 4.1rem;
+  line-height: 1.02;
+  letter-spacing: -.025em;
+  margin: 0;
+  text-wrap: balance;
+}
+.lysbilde h2 {
+  font-family: var(--display);
+  font-weight: 650;
+  font-size: 2.5rem;
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  margin: 0 0 1.4rem;
+  text-wrap: balance;
+}
+.lysbilde h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.28rem;
+  margin: 0 0 .35rem;
+}
+
+.lede {
+  font-size: 1.4rem;
+  line-height: 1.42;
+  color: var(--text-2);
+  max-width: 40rem;
+  margin: 0;
+}
+.lede strong { color: var(--text); font-weight: 620; }
+
+.lysbilde p { font-size: 1.06rem; margin: 0 0 .9rem; max-width: 44rem; }
+.lysbilde p:last-child { margin-bottom: 0; }
+.dempet { color: var(--text-2); }
+.liten  { font-size: .92rem; color: var(--text-2); }
+
+/* ---------------- tittel- og bolkbilder ---------------- */
+
+.tittel { background: var(--surface); }
+.tittel .inner { max-width: 48rem; }
+.tittel .lede { margin-top: 1.5rem; }
+.tittel .avsender {
+  margin-top: 3rem;
+  font-family: var(--mono);
+  font-size: .82rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.bolk { background: var(--accent); }
+html[data-tema="morkt"] .bolk { background: var(--accent-2); }
+.bolk h1 { color: #fff; font-size: 3.5rem; }
+html[data-tema="morkt"] .bolk h1 { color: var(--text); }
+.bolk .kicker { color: rgba(255,255,255,.72); }
+html[data-tema="morkt"] .bolk .kicker { color: var(--accent); }
+.bolk .lede { color: rgba(255,255,255,.86); margin-top: 1.1rem; }
+html[data-tema="morkt"] .bolk .lede { color: var(--text-2); }
+
+/* ---------------- lister ---------------- */
+
+ul.punkter { list-style: none; padding: 0; margin: 0; }
+ul.punkter > li {
+  position: relative;
+  padding-left: 1.7rem;
+  font-size: 1.24rem;
+  line-height: 1.45;
+  margin-bottom: .95rem;
+}
+ul.punkter > li::before {
+  content: "";
+  position: absolute;
+  left: .1rem; top: .62em;
+  width: .52rem; height: .52rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+ul.punkter > li strong { font-weight: 620; }
+ul.punkter.tett > li { font-size: 1.06rem; margin-bottom: .55rem; }
+
+ol.steg { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+ol.steg > li {
+  counter-increment: s;
+  position: relative;
+  padding-left: 2.8rem;
+  font-size: 1.18rem;
+  line-height: 1.45;
+  margin-bottom: 1.15rem;
+}
+ol.steg > li::before {
+  content: counter(s);
+  position: absolute;
+  left: 0; top: -.05em;
+  width: 1.9rem; height: 1.9rem;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: .92rem;
+  font-weight: 600;
+}
+html[data-tema="morkt"] ol.steg > li::before { color: #06120F; }
+
+/* ---------------- kort ---------------- */
+
+.kort {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+}
+.kort > div { background: var(--surface); padding: 1.05rem 1.15rem; }
+.kort .k {
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 .4rem;
+}
+.kort .v { font-size: .97rem; color: var(--text-2); margin: 0; max-width: none; }
+.kort .v strong { color: var(--text); }
+
+/* ---------------- tabell ---------------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+th, td {
+  text-align: left;
+  padding: .62rem .8rem;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+}
+th {
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  border-bottom: 1px solid var(--line);
+  font-weight: 500;
+}
+tbody tr:last-child td { border-bottom: none; }
+td strong { font-weight: 620; }
+table.kompakt { font-size: .9rem; }
+table.kompakt th, table.kompakt td { padding: .42rem .6rem; }
+code.sti, td code, li code, p code {
+  font-family: var(--mono);
+  font-size: .88em;
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+  border-radius: 3px;
+  padding: .08em .34em;
+}
+
+/* ---------------- merker ---------------- */
+
+.merke {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: .7rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: .22rem .55rem;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.merke.ok      { background: var(--ok-bg);   color: var(--ok); }
+.merke.warn    { background: var(--warn-bg); color: var(--warn); }
+.merke.stop    { background: var(--stop-bg); color: var(--stop); }
+.merke.nautral { background: var(--surface-2); color: var(--text-2); }
+
+.krever {
+  display: flex; flex-wrap: wrap; gap: .4rem; align-items: center;
+  margin: 0 0 1.05rem;
+  font-family: var(--mono);
+  font-size: .78rem;
+  color: var(--text-3);
+}
+.krever .chip {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: .18rem .5rem;
+  color: var(--text-2);
+}
+
+/* ---------------- prompt / kode ---------------- */
+
+.prompt {
+  position: relative;
+  background: var(--kode-bg);
+  border-radius: 5px;
+  padding: 1.05rem 1.2rem;
+  margin: 0;
+  overflow: auto;
+  max-height: 46vh;
+}
+.prompt code {
+  display: block;
+  font-family: var(--mono);
+  font-size: .95rem;
+  line-height: 1.52;
+  color: var(--kode-fg);
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: none; border: none; padding: 0;
+}
+.prompt .url { color: #8FD3C2; }
+.prompt .hint { color: var(--kode-dim); }
+
+.promptmerke {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 1rem; margin: 0 0 .45rem;
+}
+.promptmerke span {
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+button.kopier {
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  background: var(--surface);
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: .24rem .6rem;
+  cursor: pointer;
+}
+button.kopier:hover { background: var(--accent-2); }
+button.kopier.gjort { color: var(--ok); border-color: var(--ok); }
+
+pre.tre {
+  font-family: var(--mono);
+  font-size: 1rem;
+  line-height: 1.6;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1.1rem 1.3rem;
+  margin: 0;
+  color: var(--text-2);
+  overflow: auto;
+}
+pre.tre b { color: var(--text); font-weight: 620; }
+pre.tre i { color: var(--accent); font-style: normal; }
+
+/* ---------------- ramme / varsel ---------------- */
+
+.ramme {
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  border-radius: 0 4px 4px 0;
+  padding: .95rem 1.2rem;
+  margin: 0 0 1.1rem;
+}
+.ramme.pass  { border-left-color: var(--warn); background: var(--warn-bg); }
+.ramme.stopp { border-left-color: var(--stop); background: var(--stop-bg); }
+.ramme p { margin: 0; font-size: 1.02rem; }
+.ramme p + p { margin-top: .5rem; }
+.ramme .tit {
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin: 0 0 .35rem;
+}
+
+.rad { display: grid; gap: 1.4rem; grid-template-columns: 1fr 1fr; align-items: start; }
+.rad.smal { grid-template-columns: 1.35fr 1fr; }
+.stabel { display: flex; flex-direction: column; gap: 1.1rem; }
+.mt { margin-top: 1.3rem; }
+
+/* ---------------- fotlinje ---------------- */
+
+#fot {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: 2.6rem;
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0 1.4rem;
+  font-family: var(--mono);
+  font-size: .74rem;
+  color: var(--text-3);
+  background: linear-gradient(to top, var(--paper) 55%, transparent);
+  user-select: none;
+  z-index: 40;
+}
+#fot .tit { color: var(--text-2); }
+#fot .mid { margin-left: auto; display: flex; align-items: center; gap: .55rem; }
+#fot button {
+  font: inherit;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--text-2);
+  padding: .18rem .5rem;
+  cursor: pointer;
+}
+#fot button:hover { background: var(--surface); color: var(--accent); }
+#teller { font-variant-numeric: tabular-nums; }
+
+#stolpe {
+  position: fixed; left: 0; bottom: 0; height: 2px;
+  background: var(--accent);
+  z-index: 41;
+  transition: width .18s ease;
+}
+
+/* bolkbilder: fotlinja ma leses mot farget flate */
+body.pa-bolk #fot { color: rgba(255,255,255,.75); background: none; }
+body.pa-bolk #fot .tit { color: rgba(255,255,255,.9); }
+body.pa-bolk #fot button { color: rgba(255,255,255,.85); border-color: rgba(255,255,255,.3); }
+html[data-tema="morkt"] body.pa-bolk #fot,
+html[data-tema="morkt"] body.pa-bolk #fot .tit { color: var(--text-3); }
+
+/* ---------------- presentatornotat ---------------- */
+
+.notat { display: none; }
+body.notater .lysbilde.aktiv .notat {
+  display: block;
+  position: fixed;
+  left: 0; right: 0; bottom: 2.6rem;
+  max-height: 34vh;
+  overflow: auto;
+  background: var(--surface);
+  border-top: 2px solid var(--accent);
+  padding: 1rem 1.6rem 1.1rem;
+  z-index: 39;
+  box-shadow: 0 -12px 30px -20px rgba(0,0,0,.5);
+}
+.notat .tit {
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 .4rem;
+}
+.notat p, .notat li { font-size: .95rem; color: var(--text-2); max-width: 62rem; }
+.notat ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+.notat li { margin-bottom: .22rem; }
+.notat strong { color: var(--text); }
+
+/* ---------------- oversikt ---------------- */
+
+#oversikt {
+  position: fixed; inset: 0;
+  display: none;
+  background: var(--paper);
+  overflow: auto;
+  z-index: 50;
+  padding: 2.4rem 2.6rem 3.4rem;
+}
+body.oversikt #oversikt { display: block; }
+#oversikt h2 {
+  font-family: var(--display);
+  font-size: 1.7rem;
+  margin: 0 0 1.5rem;
+  letter-spacing: -.02em;
+}
+.ov-bolk {
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 1.7rem 0 .7rem;
+  padding-bottom: .35rem;
+  border-bottom: 1px solid var(--line);
+}
+.ov-bolk:first-of-type { margin-top: 0; }
+.ov-liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: .5rem;
+}
+.ov-liste button {
+  text-align: left;
+  display: flex; gap: .7rem; align-items: baseline;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: .6rem .8rem;
+  cursor: pointer;
+  font: inherit;
+  color: var(--text);
+}
+.ov-liste button:hover { border-color: var(--accent); background: var(--accent-2); }
+.ov-liste button.na { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.ov-liste .n {
+  font-family: var(--mono);
+  font-size: .78rem;
+  color: var(--text-3);
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+}
+.ov-liste .t { font-size: .95rem; line-height: 1.32; }
+
+/* ---------------- hjelp ---------------- */
+
+#hjelp {
+  position: fixed; inset: 0;
+  display: none;
+  place-items: center;
+  background: rgba(10,18,16,.55);
+  z-index: 60;
+}
+body.hjelp #hjelp { display: grid; }
+#hjelp .boks {
+  background: var(--surface);
+  border-radius: 6px;
+  padding: 1.8rem 2rem;
+  max-width: 30rem;
+  box-shadow: 0 30px 60px -30px rgba(0,0,0,.6);
+}
+#hjelp h3 { margin-bottom: 1rem; }
+#hjelp dl { display: grid; grid-template-columns: auto 1fr; gap: .5rem 1.1rem; margin: 0; }
+#hjelp dt { font-family: var(--mono); font-size: .85rem; color: var(--accent); }
+#hjelp dd { margin: 0; font-size: .95rem; color: var(--text-2); }
+
+/* ---------------- utskrift: ett lysbilde per side ---------------- */
+
+@media print {
+  html { font-size: 11px; }
+  body { overflow: visible; background: #fff; }
+  #fot, #stolpe, #oversikt, #hjelp, button.kopier { display: none !important; }
+  #dekk { position: static; }
+  .lysbilde {
+    position: static !important;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: auto;
+    padding: 1.4cm 1.6cm;
+    page-break-after: always;
+    break-after: page;
+    border-bottom: 1px solid #ddd;
+  }
+  .bolk { background: #fff !important; }
+  .bolk h1, .bolk .lede, .bolk .kicker { color: #15211E !important; }
+  .prompt { background: #F2F5F4; max-height: none; }
+  .prompt code { color: #15211E; }
+  .notat { display: block !important; position: static !important; max-height: none; box-shadow: none; }
+}

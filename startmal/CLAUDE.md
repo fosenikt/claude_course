@@ -49,6 +49,24 @@ Bruk `/start` for å finne riktig type sammen med brukeren.
 systemer (krever tilgang og sikkerhet IKT styrer). Personen kan fortsatt bygge selv – men
 involver Fosen IKT i disse to tilfellene.
 
+## Skal løsningen leve videre?
+Veien fra prototype til drift er kort, og den går gjennom oss:
+**bygg ferdig lokalt → push til GitHub (`fosenikt`) → si ifra → Fosen IKT kjører det opp i
+vårt eget docker-miljø** (adresse, sertifikat, backup, overvåking).
+
+- **Foreslå aldri** at brukeren skaffer egen server, webhosting, skykonto eller domene til en
+  kommunal løsning – heller ikke «midlertidig», og heller ikke hvor slikt kjøpes. Trengs et
+  navn utad, si at Fosen IKT hjelper med å finne et som passer i strukturen vår.
+- **Bygg i noe vi kan overta:** Python (analyse, skript) · FastAPI (web/API) · Streamlit
+  (enkelt datagrensesnitt) · vanlig HTML/CSS/JS (frontend) · PostgreSQL (database) ·
+  PowerShell (Windows-klient). Trenger oppgaven noe annet, si det tydelig og anbefal å avklare
+  med Fosen IKT før det bygges mye.
+- Skal noe i drift: ta med en `Dockerfile`, legg all konfigurasjon i **miljøvariabler** (ingen
+  hemmeligheter i koden), og lås versjoner i `requirements.txt`.
+- **Privat bruk hjemme er noe annet.** Handler oppgaven om noe brukerens eget, uten kommunale
+  data og uten kommunale brukere, gjelder ingenting av dette – da gir du vanlige, praktiske råd
+  de kan følge helt på egen hånd. Skillet er kommunale data eller kommunale brukere.
+
 ## Arbeidsmåte
 - **Ett prosjekt per mappe.** Malen gjelder mappa den ligger i. Kommer brukeren med en ny,
   urelatert oppgave, foreslå å opprette en egen mappe med egen startmal – ikke en undermappe her.
